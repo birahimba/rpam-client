@@ -1,10 +1,55 @@
+import { useState } from 'react'
 import Link from 'next/link'
 import Layout from '../components/Layout'
 import SEOHead from '../components/SEOHead'
 import { fetchArticles } from '../lib/blog-api'
+import { subscribeEmail } from '../lib/newsletter'
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+function BlogNewsletterForm() {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('idle')
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setStatus('loading')
+    const ok = await subscribeEmail(email, 'Newsletter blog')
+    setStatus(ok ? 'success' : 'error')
+    if (ok) setEmail('')
+  }
+
+  return (
+    <>
+      <form className="newsletter-form" onSubmit={handleSubmit}>
+        <label htmlFor="blog-newsletter-email" className="visually-hidden">Votre adresse email</label>
+        <input
+          id="blog-newsletter-email"
+          type="email"
+          name="email"
+          placeholder="Votre adresse email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+        />
+        <button type="submit" disabled={status === 'loading'}>
+          <i className="feather icon-feather-send"></i> {status === 'loading' ? 'Envoi…' : "S'abonner"}
+        </button>
+      </form>
+      {status === 'success' && (
+        <p className="fs-14 mt-10px mb-0" style={{ color: '#6ee7b7' }} role="status">
+          ✓ Merci ! Votre inscription est bien enregistrée.
+        </p>
+      )}
+      {status === 'error' && (
+        <p className="fs-14 mt-10px mb-0" style={{ color: '#fca5a5' }} role="status">
+          Une erreur s&apos;est produite. Écrivez-nous à contact@rpam.fr
+        </p>
+      )}
+    </>
+  )
 }
 
 export async function getStaticProps() {
@@ -125,12 +170,7 @@ export default function Blogs({ articles }) {
                     <i className="feather icon-feather-mail"></i> Newsletter
                   </h3>
                   <p>Recevez nos meilleurs conseils carrière directement dans votre boîte mail.</p>
-                  <form className="newsletter-form" action="https://formspree.io/f/contact@rpam.fr" method="post">
-                    <input type="email" name="email" placeholder="Votre adresse email" required />
-                    <button type="submit">
-                      <i className="feather icon-feather-send"></i> S&apos;abonner
-                    </button>
-                  </form>
+                  <BlogNewsletterForm />
                 </div>
 
                 {/* Thématiques */}

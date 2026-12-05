@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Layout from '../components/Layout'
 import SEOHead from '../components/SEOHead'
 import { fetchArticles } from '../lib/blog-api'
+import { subscribeEmail } from '../lib/newsletter'
 import { ORGANIZATION_REF, WEBSITE_ID } from '../lib/organization'
 
 function formatDate(dateStr) {
@@ -29,17 +30,9 @@ function WaitlistForm() {
   async function handleSubmit(e) {
     e.preventDefault()
     setStatus('loading')
-    try {
-      const r = await fetch('https://formspree.io/f/mojpjpwq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, source: 'RPAM Connect waitlist' }),
-      })
-      setStatus(r.ok ? 'success' : 'error')
-      if (r.ok) setEmail('')
-    } catch {
-      setStatus('error')
-    }
+    const ok = await subscribeEmail(email, 'RPAM Connect waitlist')
+    setStatus(ok ? 'success' : 'error')
+    if (ok) setEmail('')
   }
 
   return (

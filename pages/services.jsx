@@ -324,7 +324,7 @@ export default function Services() {
                     <i className="fas fa-user-tie"></i>
                   </div>
                   <h5>Expertise reconnue</h5>
-                  <p>Des consultants certifiés avec des années d&apos;expérience dans l&apos;accompagnement professionnel.</p>
+                  <p>Des consultants avec des années d&apos;expérience dans l&apos;accompagnement professionnel.</p>
                 </div>
                 <div className="sp-why-card">
                   <div className="sp-why-icon">

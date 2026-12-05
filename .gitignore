@@ -20,3 +20,8 @@ images/originals/
 # Next.js
 .next/
 .env.local
+.env*.local
+
+# Réglages locaux de Claude Code : propres à chaque poste, ils peuvent contenir
+# des chemins ou des secrets et ne doivent jamais être publiés.
+.claude/settings.local.json

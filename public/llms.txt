@@ -19,7 +19,7 @@
 ## Services
 
 ### Guidance – Bilan de compétences & orientation professionnelle
-Accompagnement individuel pour clarifier son projet professionnel : bilan de compétences certifié, définition d'objectifs de carrière, plan d'action personnalisé, orientation professionnelle, accompagnement à la reconversion.
+Accompagnement individuel pour clarifier son projet professionnel : bilan de compétences, définition d'objectifs de carrière, plan d'action personnalisé, orientation professionnelle, accompagnement à la reconversion.
 Public cible : salariés, cadres, demandeurs d'emploi, toute personne souhaitant évoluer professionnellement.
 URL : https://www.rpam.fr/guidance
 

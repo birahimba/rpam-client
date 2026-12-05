@@ -80,7 +80,7 @@ export default function Guidance() {
   }, [])
 
   return (
-    <Layout activePage="guidance">
+    <Layout>
       <SEOHead
         title="Guidance – Bilan de compétences &amp; orientation professionnelle | RPAM"
         description="Bilan de compétences et orientation professionnelle avec RPAM. Définissez votre projet de reconversion, clarifiez vos objectifs et construisez un plan d'action concret pour booster votre carrière."

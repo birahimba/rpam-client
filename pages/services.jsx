@@ -54,7 +54,7 @@ const schema = [
 
 export default function Services() {
   return (
-    <Layout activePage="services">
+    <Layout>
       <SEOHead
         title="Bilan de Compétences, Formation & Coaching Emploi | RPAM"
         description="RPAM propose 3 services pour booster votre carrière : bilan de compétences et orientation professionnelle, formation sur mesure, coaching emploi et préparation aux entretiens. Consultation gratuite."

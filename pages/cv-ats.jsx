@@ -103,7 +103,7 @@ export default function CvAts() {
   const [openFaq, setOpenFaq] = useState('faq1')
 
   return (
-    <Layout activePage="job-getting">
+    <Layout>
       <SEOHead
         title="CV et ATS en 2026 : comment être sélectionné par les recruteurs | RPAM"
         description="Comprendre les logiciels ATS et optimiser votre CV pour passer les filtres automatiques. Mots-clés, format, structure : le guide complet RPAM pour décrocher plus d'entretiens."

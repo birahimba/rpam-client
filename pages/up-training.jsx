@@ -80,7 +80,7 @@ export default function UpTraining() {
   }, [])
 
   return (
-    <Layout activePage="up-training">
+    <Layout>
       <SEOHead
         title="Up Training – Formations sur mesure &amp; développement de compétences | RPAM"
         description="Formation professionnelle sur mesure avec RPAM : développement des compétences techniques et soft skills, coaching personnalisé. Montez en compétences et restez compétitif sur le marché de l'emploi."

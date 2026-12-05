@@ -102,7 +102,7 @@ export default function FormationIa() {
   const [openFaq, setOpenFaq] = useState('faq1')
 
   return (
-    <Layout activePage="up-training">
+    <Layout>
       <SEOHead
         title="Se former à l'intelligence artificielle au travail en 2026 | RPAM"
         description="Guide complet pour se former à l'IA sans être développeur. Outils, compétences, formations : RPAM vous accompagne dans votre montée en compétences sur l'intelligence artificielle."

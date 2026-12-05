@@ -4485,7 +4485,7 @@ html {
   min-height: 480px;
   display: flex;
   align-items: center;
-  padding: 120px 0 80px;
+  padding: 140px 0 80px;
   overflow: hidden;
   width: 100%;
   max-width: 100vw;
@@ -5321,7 +5321,7 @@ html {
 /* ── News page responsive ─────────────────────────────────── */
 @media (max-width: 991px) {
   .news-hero {
-    padding: 100px 0 60px;
+    padding: 115px 0 60px;
     min-height: auto;
   }
 
@@ -5348,7 +5348,7 @@ html {
   }
 
   .news-hero {
-    padding: 90px 0 50px;
+    padding: 105px 0 50px;
   }
 
   .news-hero-title {
@@ -5395,7 +5395,7 @@ html {
 /* ── Hero ─────────────────────────────────────────────────── */
 .pillar-hero {
   position: relative;
-  padding: 130px 0 80px;
+  padding: 140px 0 80px;
   overflow: hidden;
   background: linear-gradient(135deg, #0a2e30 0%, #005153 55%, #0d3e40 100%);
 }
@@ -5845,7 +5845,7 @@ html {
 
 @media (max-width: 767px) {
   .pillar-hero {
-    padding: 100px 0 60px;
+    padding: 110px 0 60px;
   }
 
   .pillar-section {
@@ -5885,5 +5885,23 @@ html {
   .pillar-hero-btn-secondary {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ============================================================
+   RÉSERVE SOUS LA BARRE FLOTTANTE (components/Layout.jsx)
+   Pour les pages dont le haut ne laissait pas assez de place.
+   ============================================================ */
+.sous-la-barre {
+  padding-top: 92px !important;
+}
+
+@media (max-width: 760px) {
+  .sous-la-barre {
+    padding-top: 62px !important;
+  }
+
+  .about-hero {
+    padding-top: 62px;
   }
 }

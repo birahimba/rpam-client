@@ -104,7 +104,7 @@ export default function LinkedinRecruteurs() {
   const [openFaq, setOpenFaq] = useState('faq1')
 
   return (
-    <Layout activePage="job-getting">
+    <Layout>
       <SEOHead
         title="Être contacté par les recruteurs sur LinkedIn en 2026 | RPAM"
         description="Comment optimiser votre profil LinkedIn pour attirer les recruteurs en 2026. Titre, résumé, mots-clés, compétences, publication : le guide complet RPAM pour votre visibilité professionnelle."

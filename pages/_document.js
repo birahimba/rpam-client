@@ -18,7 +18,6 @@ export default function Document() {
         <link rel="stylesheet" href="/css/style.min.css" />
         <link rel="stylesheet" href="/css/responsive.min.css" />
         <link rel="stylesheet" href="/css/corporate.css" />
-        <link rel="stylesheet" href="/css/navbar-modern.css" />
         <link rel="stylesheet" href="/css/pages.css" />
         <link rel="stylesheet" href="/css/services-page.css" />
         <link rel="stylesheet" href="/css/typography.css" />

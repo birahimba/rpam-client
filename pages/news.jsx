@@ -118,7 +118,7 @@ export default function News() {
   const [openFaq, setOpenFaq] = useState('faq1')
 
   return (
-    <Layout activePage="news">
+    <Layout>
       <SEOHead
         title="Actualités professionnelles – Conseils &amp; tendances | RPAM"
         description="Restez informé des dernières actualités sur l'emploi, la formation et le coaching professionnel. RPAM vous partage conseils et tendances du marché."

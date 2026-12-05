@@ -24,7 +24,7 @@ const schema = [
 
 export default function About() {
   return (
-    <Layout activePage="about">
+    <Layout>
       <SEOHead
         title="Réseau Professionnel Arvy Motivation (RPAM) – Cabinet de Coaching Professionnel"
         description="RPAM, cabinet spécialisé en coaching professionnel et orientation de carrière en France. Reconversion professionnelle, bilan de compétences, coaching emploi — accompagnement humain et personnalisé."
@@ -33,7 +33,7 @@ export default function About() {
       />
 
       {/* Start Page Title - Modern Hero */}
-      <section className="top-space-margin position-relative overflow-hidden"
+      <section className="about-hero top-space-margin position-relative overflow-hidden"
         style={{ background: "linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%), url('/images/about.png')", backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '60vh' }}>
         <div className="container h-100 d-flex align-items-center py-5">
           <div className="row w-100 align-items-center">

@@ -5892,15 +5892,7 @@ html {
    RÉSERVE SOUS LA BARRE FLOTTANTE (components/Layout.jsx)
    Pour les pages dont le haut ne laissait pas assez de place.
    ============================================================ */
-.sous-la-barre {
-  padding-top: 92px !important;
-}
-
 @media (max-width: 760px) {
-  .sous-la-barre {
-    padding-top: 62px !important;
-  }
-
   .about-hero {
     padding-top: 62px;
   }

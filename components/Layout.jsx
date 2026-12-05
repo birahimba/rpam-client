@@ -6,7 +6,8 @@ import gabarit from './Layout.module.css'
 
 const DESIGN = `${POLICES} ${styles.racine}`
 
-export default function Layout({ children }) {
+/** `indicateurDefilement` : le repère « Scroll » du thème, inutile là où la page a sa flèche de retour. */
+export default function Layout({ children, indicateurDefilement = true }) {
 
   return (
     <>
@@ -24,12 +25,14 @@ export default function Layout({ children }) {
       </div>
 
       {/* Scroll progress */}
-      <div className="scroll-progress d-none d-xxl-block">
-        <a href="#" className="scroll-top" aria-label="scroll">
-          <span className="scroll-text">Scroll</span>
-          <span className="scroll-line"><span className="scroll-point"></span></span>
-        </a>
-      </div>
+      {indicateurDefilement && (
+        <div className="scroll-progress d-none d-xxl-block">
+          <a href="#" className="scroll-top" aria-label="scroll">
+            <span className="scroll-text">Scroll</span>
+            <span className="scroll-line"><span className="scroll-point"></span></span>
+          </a>
+        </div>
+      )}
 
       {/* WhatsApp flottant */}
       <a href="https://wa.me/33636415370" className="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactez-nous sur WhatsApp">

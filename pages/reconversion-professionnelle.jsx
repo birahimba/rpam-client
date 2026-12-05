@@ -65,7 +65,7 @@ const CONTENT_BLOCKS = [
 const STEPS = [
   { num: '1', title: 'Activer son CPF', desc: 'Connectez-vous sur moncompteformation.gouv.fr pour connaître votre solde et identifier les formations éligibles correspondant à votre projet.' },
   { num: '2', title: 'Contacter France Travail', desc: 'France Travail (ex Pôle Emploi) propose des aides complémentaires : AIF, POEI, formations accélérées. Un conseiller peut compléter votre plan de financement.' },
-  { num: '3', title: 'Faire appel à un organisme agréé', desc: 'RPAM, organisme certifié Qualiopi, vous accompagne pour optimiser votre CPF, monter votre dossier et piloter votre reconversion de A à Z.' },
+  { num: '3', title: 'Se faire accompagner', desc: 'RPAM vous accompagne pour optimiser votre CPF, monter votre dossier et piloter votre reconversion de A à Z.' },
 ]
 
 const SECTORS = [

@@ -536,7 +536,7 @@ export default function UpTraining() {
               <div className="row g-3">
                 {/* Article 1 — IA au travail */}
                 <div className="col-12 col-md-6" data-aos="fade-up">
-                  <Link href="/blog/se-former-intelligence-artificielle-travail-2025" className="svc-article-card">
+                  <Link href="/formation-ia" className="svc-article-card">
                     <div className="svc-article-banner" style={{ background: 'linear-gradient(135deg,#005153,#007a7d)' }}>
                       <i className="fas fa-robot"></i>
                     </div>
@@ -544,7 +544,7 @@ export default function UpTraining() {
                       <span className="svc-article-tag">Formation &amp; IA</span>
                       <h3 className="svc-article-title">Se former à l&apos;intelligence artificielle au travail</h3>
                       <p className="svc-article-excerpt">Quels outils maîtriser, quelles compétences développer ? Guide pratique pour intégrer l&apos;IA dans votre quotidien professionnel.</p>
-                      <span className="svc-article-cta">Lire l&apos;article <i className="fas fa-arrow-right"></i></span>
+                      <span className="svc-article-cta">Lire le guide <i className="fas fa-arrow-right"></i></span>
                     </div>
                   </Link>
                 </div>

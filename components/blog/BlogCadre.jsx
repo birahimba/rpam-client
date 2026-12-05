@@ -5,7 +5,7 @@ import { POLICES } from '../home/polices'
 import styles from '../home/home.module.css'
 import blog from './blog.module.css'
 
-/** Habillage commun au blog et aux articles : le design de l'accueil, corps de page compris. */
+/** Habillage commun au blog, aux articles et aux guides : le design de l'accueil, corps de page compris. */
 export default function BlogCadre({ children }) {
   const racine = useApparitions()
 

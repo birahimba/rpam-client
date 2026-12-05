@@ -6,6 +6,8 @@ import HomeHeader, { Annonce } from '../components/home/HomeHeader'
 import HomeFooter from '../components/home/HomeFooter'
 import Capture from '../components/home/Capture'
 import useApparitions from '../components/home/useApparitions'
+import RetourHaut from '../components/home/RetourHaut'
+import { useAncres } from '../components/home/defilement'
 import { Anneau, Ponctuation, Icone, IconeLinkedIn, COULEURS } from '../components/home/brand'
 import styles from '../components/home/home.module.css'
 import { fetchArticles } from '../lib/blog-api'
@@ -577,6 +579,7 @@ export async function getStaticProps() {
 
 export default function Home({ articles }) {
   const racine = useApparitions()
+  useAncres(racine)
 
   return (
     <div ref={racine} className={`${titres.variable} ${texte.variable} ${styles.racine}`}>
@@ -588,7 +591,7 @@ export default function Home({ articles }) {
       />
 
       <Annonce styles={styles} />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <Hero />
         <PourQui />
         <QuiEstRpam />
@@ -602,6 +605,7 @@ export default function Home({ articles }) {
       </main>
       <HomeFooter styles={styles} />
       <BarreMobile />
+      <RetourHaut styles={styles} />
       <div className={styles.whatsappOrdinateur}>
         <a href="https://wa.me/33636415370" className="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Écrire à RPAM sur WhatsApp">
           <Icone nom="whatsapp" taille={30} epaisseur={1.8} />

@@ -1,14 +1,93 @@
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Logo, Icone } from './brand'
+import { DEBUT, FIN } from './defilement'
 
+// Dans l'ordre des sections de la page, pour que le repère avance avec elle.
 const LIENS = [
+  { href: '#rpam', label: 'Qui sommes-nous' },
   { href: '#accompagnements', label: 'Accompagnements' },
   { href: '#methode', label: 'Notre méthode' },
   { href: '#connect', label: 'RPAM Connect' },
-  { href: '#rpam', label: 'Qui sommes-nous' },
   { href: '/blogs', label: 'Blog' },
 ]
+
+/** Les ancres restent de simples liens : le routeur Next rechargerait la page. */
+function Lien({ href, children, ...props }) {
+  if (href.startsWith('#')) return <a href={href} {...props}>{children}</a>
+  return <Link href={href} {...props}>{children}</Link>
+}
+
+/**
+ * Suit le défilement : la barre reste-t-elle accrochée en haut, et quelle
+ * section est à l'écran ?
+ */
+function useSuivi(zone) {
+  const [flottant, setFlottant] = useState(false)
+  const [actif, setActif] = useState(null)
+
+  useEffect(() => {
+    let image = 0
+    let verrou = false
+
+    const mesurer = () => {
+      image = 0
+      const element = zone.current
+      if (!element) return
+      const marge = parseFloat(getComputedStyle(element).paddingTop)
+      setFlottant(element.getBoundingClientRect().top + marge <= 12)
+      // Pendant un trajet déclenché par un clic, le repère vise déjà l'arrivée.
+      if (verrou) return
+      const repere = window.innerHeight * 0.4
+      const courant = LIENS.find(({ href }) => {
+        if (!href.startsWith('#')) return false
+        const cadre = document.getElementById(href.slice(1))?.getBoundingClientRect()
+        return cadre && cadre.top <= repere && cadre.bottom > repere
+      })
+      setActif(courant?.href ?? null)
+    }
+    const planifier = () => { image ||= requestAnimationFrame(mesurer) }
+    const depart = (e) => {
+      verrou = true
+      setActif(e.detail.id ? `#${e.detail.id}` : null)
+    }
+    const arrivee = () => { verrou = false; planifier() }
+
+    mesurer()
+    window.addEventListener('scroll', planifier, { passive: true })
+    window.addEventListener('resize', planifier)
+    window.addEventListener(DEBUT, depart)
+    window.addEventListener(FIN, arrivee)
+    return () => {
+      cancelAnimationFrame(image)
+      window.removeEventListener('scroll', planifier)
+      window.removeEventListener('resize', planifier)
+      window.removeEventListener(DEBUT, depart)
+      window.removeEventListener(FIN, arrivee)
+    }
+  }, [zone])
+
+  return { flottant, actif }
+}
+
+/** Place le repère qui glisse sous le lien visé. */
+function useRepere(liste, cible) {
+  const [place, setPlace] = useState(null)
+
+  useEffect(() => {
+    const placer = () => {
+      const lien = cible && liste.current?.querySelector(`[href="${cible}"]`)
+      // Sans cible, le repère s'efface là où il est.
+      setPlace((avant) => (lien ? { x: lien.offsetLeft, largeur: lien.offsetWidth, visible: true } : avant && { ...avant, visible: false }))
+    }
+    placer()
+    document.fonts?.ready.then(placer)
+    window.addEventListener('resize', placer)
+    return () => window.removeEventListener('resize', placer)
+  }, [liste, cible])
+
+  return place
+}
 
 export function Annonce({ styles }) {
   return (
@@ -26,6 +105,11 @@ export function Annonce({ styles }) {
 
 export default function HomeHeader({ styles }) {
   const [ouvert, setOuvert] = useState(false)
+  const [survol, setSurvol] = useState(null)
+  const zone = useRef(null)
+  const liste = useRef(null)
+  const { flottant, actif } = useSuivi(zone)
+  const repere = useRepere(liste, survol ?? actif)
   const fermer = () => setOuvert(false)
 
   useEffect(() => {
@@ -36,17 +120,32 @@ export default function HomeHeader({ styles }) {
   }, [ouvert])
 
   return (
-    <div className={styles.navZone}>
+    <div ref={zone} className={styles.navZone} data-flottant={flottant ? '' : undefined}>
       <nav aria-label="Navigation principale" className={styles.nav}>
         <Link href="/" className={styles.navLogo} aria-label="RPAM, accueil">
           <Logo styles={styles} />
         </Link>
 
-        <div className={styles.navLiens}>
+        <div ref={liste} className={styles.navLiens} onMouseLeave={() => setSurvol(null)}>
+          <i
+            aria-hidden="true"
+            className={styles.repere}
+            data-visible={repere?.visible ? '' : undefined}
+            style={repere ? { translate: `${repere.x}px 0`, width: repere.largeur } : undefined}
+          />
           {LIENS.map((lien) => (
-            <Link key={lien.href} href={lien.href} className={styles.navLien}>
+            <Lien
+              key={lien.href}
+              href={lien.href}
+              className={styles.navLien}
+              aria-current={actif === lien.href ? 'location' : undefined}
+              onMouseEnter={() => setSurvol(lien.href)}
+              onFocus={() => setSurvol(lien.href)}
+              onBlur={() => setSurvol(null)}
+              onClick={() => { if (lien.href.startsWith('#')) setSurvol(null) }}
+            >
               {lien.label}
-            </Link>
+            </Lien>
           ))}
         </div>
 
@@ -74,9 +173,15 @@ export default function HomeHeader({ styles }) {
 
       <div id="menu-accueil" className={styles.menuPanneau} hidden={!ouvert}>
         {LIENS.map((lien) => (
-          <Link key={lien.href} href={lien.href} onClick={fermer} className={styles.menuLien}>
+          <Lien
+            key={lien.href}
+            href={lien.href}
+            onClick={fermer}
+            className={styles.menuLien}
+            aria-current={actif === lien.href ? 'location' : undefined}
+          >
             {lien.label}
-          </Link>
+          </Lien>
         ))}
         <Link href="/news" onClick={fermer} className={styles.menuLien}>Actualités</Link>
         <a href="https://connect.rpam.fr/login" className={styles.menuLien}>Se connecter</a>

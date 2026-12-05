@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import Link from 'next/link'
-import Layout from '../components/Layout'
 import SEOHead from '../components/SEOHead'
+import PageGuide from '../components/guide/PageGuide'
+import { choisirPourGuide } from '../components/guide/articles'
+import { fetchArticles } from '../lib/blog-api'
 import { ORGANIZATION_REF } from '../lib/organization'
 
 const schema = [
@@ -98,266 +98,64 @@ const FAQS = [
   },
 ]
 
-export default function FormationIa() {
-  const [openFaq, setOpenFaq] = useState('faq1')
+export async function getStaticProps() {
+  return {
+    props: { articles: choisirPourGuide(await fetchArticles(), ["ia", "intelligence artificielle", "formation", "compétences"]) },
+    revalidate: 300,
+  }
+}
 
+export default function FormationIa({ articles }) {
   return (
-    <Layout>
+    <>
       <SEOHead
         title="Se former à l'intelligence artificielle au travail en 2026 | RPAM"
         description="Guide complet pour se former à l'IA sans être développeur. Outils, compétences, formations : RPAM vous accompagne dans votre montée en compétences sur l'intelligence artificielle."
         canonical="https://www.rpam.fr/formation-ia"
         schema={schema}
       />
-
-      {/* ── Hero ───────────────────────────────────────────── */}
-      <section className="pillar-hero">
-        <div className="container position-relative" style={{ zIndex: 2 }}>
-          <div className="row justify-content-center">
-            <div className="col-lg-9 text-center">
-              <span className="pillar-hero-badge" data-aos="fade-down">
-                <i className="fas fa-robot"></i> Intelligence artificielle
-              </span>
-              <h1 className="pillar-hero-title" data-aos="fade-up">
-                Se former à l&apos;intelligence artificielle au travail en 2026
-              </h1>
-              <p className="pillar-hero-sub" data-aos="fade-up" data-aos-delay="100">
-                Aucune compétence technique requise. Découvrez les outils, les compétences et la méthode pour intégrer l&apos;IA dans votre quotidien professionnel et prendre une longueur d&apos;avance.
-              </p>
-              <div className="mt-4" data-aos="fade-up" data-aos-delay="200">
-                <Link href="/booking" className="btn btn-base-color btn-rounded btn-medium text-transform-none me-3">
-                  Me former à l&apos;IA avec RPAM
-                </Link>
-                <Link href="/up-training" className="btn btn-outline btn-rounded btn-medium text-transform-none">
-                  Découvrir Up Training
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── KPI Bar ────────────────────────────────────────── */}
-      <div className="pillar-kpi-bar" data-aos="fade-up">
-        <div className="container">
-          <div className="row justify-content-center">
-            {KPIS.map((k, i) => (
-              <div key={i} className="col-6 col-md-3 pillar-kpi-item">
-                <span className="pillar-kpi-value">{k.value}</span>
-                <span className="pillar-kpi-label">{k.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Section 1 : Pourquoi se former à l'IA ? ────────── */}
-      <section className="pillar-section bg-white">
-        <div className="container">
-          <div className="row justify-content-center mb-5">
-            <div className="col-lg-8 text-center" data-aos="fade-up">
-              <span className="pillar-section-label">Enjeux</span>
-              <h2 className="pillar-section-title">Pourquoi se former à l&apos;IA ?</h2>
-              <p className="pillar-section-sub">L&apos;intelligence artificielle transforme tous les secteurs. Se former aujourd&apos;hui n&apos;est plus un luxe — c&apos;est un avantage concurrentiel décisif pour votre carrière.</p>
-            </div>
-          </div>
-          <div className="row g-4">
-            {CONTENT_BLOCKS.map((block, i) => (
-              <div key={i} className="col-12 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay={String(i * 80)}>
-                <div className="pillar-content-block">
-                  <div className="pillar-content-icon">
-                    <i className={`fas ${block.icon}`}></i>
-                  </div>
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Section 2 : Les compétences IA à développer ────── */}
-      <section className="pillar-section" style={{ background: '#f8f9fa' }}>
-        <div className="container">
-          <div className="row justify-content-center mb-5">
-            <div className="col-lg-8 text-center" data-aos="fade-up">
-              <span className="pillar-section-label">Compétences</span>
-              <h2 className="pillar-section-title">Les compétences IA à développer</h2>
-              <p className="pillar-section-sub">Trois compétences fondamentales vous permettront de tirer parti de l&apos;IA dans n&apos;importe quel contexte professionnel.</p>
-            </div>
-          </div>
-          <div className="row justify-content-center g-4">
-            {STEPS.map((step, i) => (
-              <div key={i} className="col-12 col-md-4" data-aos="fade-up" data-aos-delay={String(i * 100)}>
-                <div className="pillar-step">
-                  <div className="pillar-step-num">{step.num}</div>
-                  <div className="pillar-step-body">
-                    <h3>{step.title}</h3>
-                    <p>{step.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Section 3 : Quels outils maîtriser en priorité ? ── */}
-      <section className="pillar-section bg-white">
-        <div className="container">
-          <div className="row justify-content-center mb-5">
-            <div className="col-lg-8 text-center" data-aos="fade-up">
-              <span className="pillar-section-label">Outils 2026</span>
-              <h2 className="pillar-section-title">Quels outils IA maîtriser en priorité ?</h2>
-              <p className="pillar-section-sub">Quatre catégories d&apos;outils IA couvrent l&apos;essentiel des besoins professionnels, quel que soit votre secteur.</p>
-            </div>
-          </div>
-          <div className="row g-4">
-            {TOOLS.map((tool, i) => (
-              <div key={i} className="col-12 col-md-6" data-aos="fade-up" data-aos-delay={String(i * 80)}>
-                <div className="pillar-content-block">
-                  <div className="pillar-content-icon" style={{ color: tool.color, background: tool.color + '15' }}>
-                    <i className={`fas ${tool.icon}`}></i>
-                  </div>
-                  <h3>{tool.label}</h3>
-                  <p>{tool.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Articles liés ──────────────────────────────────── */}
-      <section className="pillar-section" style={{ background: '#f8f9fa' }}>
-        <div className="container">
-          <div className="row justify-content-center mb-5">
-            <div className="col-lg-8 text-center" data-aos="fade-up">
-              <span className="pillar-section-label">Ressources</span>
-              <h2 className="pillar-section-title">Articles pour aller plus loin</h2>
-            </div>
-          </div>
-          <div className="row g-4">
-            <div className="col-12 col-lg-8">
-              <div className="pillar-article-grid">
-                <div data-aos="fade-up">
-                  <Link href="/blog/se-former-intelligence-artificielle-travail-2025" className="svc-article-card">
-                    <div className="svc-article-banner" style={{ background: 'linear-gradient(135deg,#005153,#007a7d)' }}>
-                      <i className="fas fa-robot"></i>
-                    </div>
-                    <div className="svc-article-body">
-                      <span className="svc-article-tag">Guide IA</span>
-                      <h3 className="svc-article-title">Se former à l&apos;intelligence artificielle au travail</h3>
-                      <p className="svc-article-excerpt">Les outils IA indispensables, les compétences à acquérir et la méthode pour progresser rapidement sans bagage technique.</p>
-                      <span className="svc-article-cta">Lire l&apos;article <i className="fas fa-arrow-right"></i></span>
-                    </div>
-                  </Link>
-                </div>
-                <div data-aos="fade-up" data-aos-delay="100">
-                  <Link href="/blog/reconversion-professionnelle-30-40-50-ans" className="svc-article-card">
-                    <div className="svc-article-banner" style={{ background: 'linear-gradient(135deg,#c78f00,#ecab23)' }}>
-                      <i className="fas fa-graduation-cap"></i>
-                    </div>
-                    <div className="svc-article-body">
-                      <span className="svc-article-tag svc-article-tag--gold">Compétences &amp; Carrière</span>
-                      <h3 className="svc-article-title">Reconversion professionnelle à 30, 40 ou 50 ans</h3>
-                      <p className="svc-article-excerpt">Comment réorienter sa carrière à tout âge et intégrer les nouvelles compétences numériques dans son projet professionnel.</p>
-                      <span className="svc-article-cta">Lire l&apos;article <i className="fas fa-arrow-right"></i></span>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-              <div className="mt-4">
-                <Link href="/blogs" className="svc-all-articles-link">
-                  Voir tous les articles du blog <i className="fas fa-arrow-right ms-1"></i>
-                </Link>
-              </div>
-            </div>
-            <div className="col-12 col-lg-4" data-aos="fade-left">
-              <div className="svc-sidebar">
-                <h3 className="svc-sidebar-title">Nos services</h3>
-                <Link href="/up-training" className="svc-related-card">
-                  <div className="svc-related-icon"><i className="fas fa-chart-line"></i></div>
-                  <div>
-                    <strong>Up Training</strong>
-                    <p>Formations sur mesure pour développer vos compétences clés, y compris l&apos;IA.</p>
-                  </div>
-                  <i className="fas fa-chevron-right svc-related-arrow"></i>
-                </Link>
-                <Link href="/guidance" className="svc-related-card">
-                  <div className="svc-related-icon"><i className="fas fa-compass"></i></div>
-                  <div>
-                    <strong>Guidance</strong>
-                    <p>Bilan de compétences et orientation pour intégrer l&apos;IA dans votre projet de carrière.</p>
-                  </div>
-                  <i className="fas fa-chevron-right svc-related-arrow"></i>
-                </Link>
-                <Link href="/booking" className="svc-related-card svc-related-card--cta">
-                  <div className="svc-related-icon svc-related-icon--cta"><i className="fas fa-calendar-alt"></i></div>
-                  <div>
-                    <strong>Consultation gratuite</strong>
-                    <p>Échangeons sur votre projet de montée en compétences IA.</p>
-                  </div>
-                  <i className="fas fa-chevron-right svc-related-arrow"></i>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQ ───────────────────────────────────────────── */}
-      <section className="pillar-section news-faq-section">
-        <div className="container">
-          <div className="row justify-content-center mb-5">
-            <div className="col-lg-8 text-center" data-aos="fade-up">
-              <span className="pillar-section-label" style={{ color: '#ecab23', borderColor: '#ecab23' }}>Questions fréquentes</span>
-              <h2 className="pillar-section-title text-white">Tout savoir sur la formation IA</h2>
-            </div>
-          </div>
-          <div className="row justify-content-center">
-            <div className="col-12 col-lg-9">
-              {FAQS.map((faq) => (
-                <div
-                  key={faq.id}
-                  className={`news-faq-item${openFaq === faq.id ? ' open' : ''}`}
-                  onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
-                  data-aos="fade-up"
-                >
-                  <div className="news-faq-question">
-                    <span>{faq.q}</span>
-                    <i className={`fas fa-chevron-${openFaq === faq.id ? 'up' : 'down'}`}></i>
-                  </div>
-                  {openFaq === faq.id && (
-                    <div className="news-faq-answer">{faq.a}</div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ───────────────────────────────────────────── */}
-      <section className="pillar-section" style={{ background: '#f8f9fa' }}>
-        <div className="container">
-          <div className="pillar-cta-box" data-aos="fade-up">
-            <div className="row align-items-center">
-              <div className="col-12 col-lg-8 mb-4 mb-lg-0">
-                <h2 className="mb-2">Prêt(e) à intégrer l&apos;IA dans votre quotidien professionnel ?</h2>
-                <p className="mb-0 opacity-75">Nos formateurs RPAM vous accompagnent avec un programme adapté à votre niveau, votre secteur et vos objectifs concrets.</p>
-              </div>
-              <div className="col-12 col-lg-4 text-lg-end">
-                <Link href="/booking" className="btn btn-light btn-rounded btn-medium text-transform-none">
-                  <i className="fas fa-calendar-alt me-2"></i>Consultation gratuite
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </Layout>
+      <PageGuide
+        adresse="/formation-ia"
+        rubrique="Intelligence artificielle"
+        icone="fas fa-robot"
+        arc="sarcelle"
+        titre={"Se former à l'intelligence artificielle au travail en 2026"}
+        chapo={"Aucune compétence technique requise. Découvrez les outils, les compétences et la méthode pour intégrer l'IA dans votre quotidien professionnel et prendre une longueur d'avance."}
+        action={"Me former à l'IA avec RPAM"}
+        service={{ href: "/up-training", label: "Découvrir Up Training" }}
+        chiffres={KPIS}
+        comprendre={{
+          surtitre: "Enjeux",
+          titre: "Pourquoi se former à l'IA ?",
+          texte: "L'intelligence artificielle transforme tous les secteurs. Se former aujourd'hui n'est plus un luxe — c'est un avantage concurrentiel décisif pour votre carrière.",
+          blocs: CONTENT_BLOCKS,
+        }}
+        etapes={{
+          surtitre: "Compétences",
+          titre: "Les compétences IA à développer",
+          texte: "Trois compétences fondamentales vous permettront de tirer parti de l'IA dans n'importe quel contexte professionnel.",
+          liste: STEPS,
+        }}
+        points={{
+          surtitre: "Outils 2026",
+          titre: "Quels outils IA maîtriser en priorité ?",
+          texte: "Quatre catégories d'outils IA couvrent l'essentiel des besoins professionnels, quel que soit votre secteur.",
+          liste: TOOLS.map((t) => ({ icon: t.icon, titre: t.label, texte: t.desc })),
+        }}
+        articles={articles}
+        services={[
+          { href: "/up-training", icon: "fa-chart-line", titre: "Up Training", texte: "Formations sur mesure pour développer vos compétences clés, y compris l'IA." },
+          { href: "/guidance", icon: "fa-compass", titre: "Guidance", texte: "Bilan de compétences et orientation pour intégrer l'IA dans votre projet de carrière." },
+          { href: "/booking", icon: "fa-calendar-alt", titre: "Consultation gratuite", texte: "Échangeons sur votre projet de montée en compétences IA." },
+        ]}
+        faqTitre={"Tout savoir sur la formation IA"}
+        faqs={FAQS}
+        appel={{
+          titre: "Prêt(e) à intégrer l'IA",
+          accent: "dans votre quotidien professionnel ?",
+          texte: "Nos formateurs RPAM vous accompagnent avec un programme adapté à votre niveau, votre secteur et vos objectifs concrets.",
+        }}
+      />
+    </>
   )
 }

@@ -21,7 +21,7 @@
 import crypto from 'crypto'
 
 // Listes à rafraîchir à chaque changement, quel que soit l'article concerné.
-const LIST_PATHS = ['/', '/blogs']
+const LIST_PATHS = ['/', '/blogs', '/reconversion-professionnelle', '/cv-ats', '/formation-ia', '/linkedin-recruteurs']
 
 // Un slug ne doit composer qu'une URL de blog : on refuse tout ce qui pourrait
 // désigner un autre chemin (séquences ../, slash, encodage).

@@ -41,7 +41,7 @@ export function unSeulTitrePrincipal(html, titre) {
 
 /** Typographie française : un « : » ou un « ? » ne doit pas passer seul à la ligne. */
 export function insecables(texte = '') {
-  return texte.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+  return texte.replace(/ ([:;?!»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
 }
 
 /** Même soin pour le texte d'un fragment HTML, sans toucher aux balises. */

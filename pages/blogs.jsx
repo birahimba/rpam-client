@@ -1,21 +1,14 @@
-import Link from 'next/link'
 import { useState } from 'react'
 import SEOHead from '../components/SEOHead'
 import BlogCadre from '../components/blog/BlogCadre'
 import CarteArticle from '../components/blog/CarteArticle'
 import AppelBlog from '../components/blog/AppelBlog'
-import { Anneau, Ponctuation, Icone, IconeLinkedIn, COULEURS } from '../components/home/brand'
+import CartesGuides from '../components/guide/CartesGuides'
+import { Ponctuation, IconeLinkedIn } from '../components/home/brand'
 import styles from '../components/home/home.module.css'
 import blog from '../components/blog/blog.module.css'
 import { fetchArticles } from '../lib/blog-api'
 import { subscribeEmail } from '../lib/newsletter'
-
-const GUIDES = [
-  { href: '/reconversion-professionnelle', titre: 'Reconversion professionnelle', texte: 'Les étapes, le financement et les secteurs porteurs pour changer de cap.', arc: 'ambre' },
-  { href: '/cv-ats', titre: 'Optimiser son CV (ATS)', texte: 'Passer les filtres automatiques et être lu par les recruteurs.', arc: 'cyan' },
-  { href: '/formation-ia', titre: 'Se former à l’IA', texte: 'Les outils et la méthode pour s’y mettre, sans être développeur.', arc: 'sarcelle' },
-  { href: '/linkedin-recruteurs', titre: 'LinkedIn et recruteurs', texte: 'Soigner son profil pour que les opportunités viennent à vous.', arc: 'ambre' },
-]
 
 function Newsletter() {
   const [email, setEmail] = useState('')
@@ -119,23 +112,7 @@ export default function Blogs({ articles }) {
 
       <Newsletter />
 
-      <section aria-labelledby="guides-titre" className={`${blog.bloc} ${blog.blocFin}`}>
-        <div className={`${blog.large} ${blog.pile}`}>
-          <h2 id="guides-titre" className={styles.titreMoyen}>Nos guides, pour aller au fond d’un sujet</h2>
-          <ul className={blog.guides}>
-            {GUIDES.map((guide, i) => (
-              <li key={guide.href} data-reveal="" style={{ '--delai': `${i * 90}ms` }}>
-                <Link href={guide.href} className={blog.guide}>
-                  <Anneau width="44" height="44" couleurs={{ cyan: '#dbe6e4', sarcelle: '#dbe6e4', ambre: '#dbe6e4', [guide.arc]: COULEURS[guide.arc] }} />
-                  <h3>{guide.titre}</h3>
-                  <p>{guide.texte}</p>
-                  <span className={blog.lire}>Lire le guide <Icone nom="fleche" taille={16} epaisseur={2.2} /></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CartesGuides titre="Nos guides, pour aller au fond d’un sujet" className={blog.blocFin} />
 
       <AppelBlog
         titre="Prêt à passer à"

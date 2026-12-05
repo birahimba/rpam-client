@@ -118,35 +118,8 @@ export default function Services() {
         </div>
         <div className="sp-hero-wave">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f8f9fa" />
+            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff" />
           </svg>
-        </div>
-      </section>
-
-      {/* ===================== STATS BAR ===================== */}
-      <section className="sp-stats">
-        <div className="container">
-          <div className="sp-stats-grid">
-            <div className="sp-stat-item">
-              <span className="sp-stat-number">+200</span>
-              <span className="sp-stat-label">Clients accompagnés</span>
-            </div>
-            <div className="sp-stat-divider"></div>
-            <div className="sp-stat-item">
-              <span className="sp-stat-number">3</span>
-              <span className="sp-stat-label">Services spécialisés</span>
-            </div>
-            <div className="sp-stat-divider"></div>
-            <div className="sp-stat-item">
-              <span className="sp-stat-number">96%</span>
-              <span className="sp-stat-label">Taux de satisfaction</span>
-            </div>
-            <div className="sp-stat-divider"></div>
-            <div className="sp-stat-item">
-              <span className="sp-stat-number">5+</span>
-              <span className="sp-stat-label">Années d&apos;expérience</span>
-            </div>
-          </div>
         </div>
       </section>
 

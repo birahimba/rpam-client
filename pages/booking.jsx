@@ -1,7 +1,13 @@
-import { useEffect } from 'react'
-import Layout from '../components/Layout'
 import SEOHead from '../components/SEOHead'
+import BlogCadre from '../components/blog/BlogCadre'
+import Agenda from '../components/booking/Agenda'
+import { insecables } from '../components/blog/outils'
+import { Anneau, Ponctuation, Icone } from '../components/home/brand'
 import { ORGANIZATION_REF } from '../lib/organization'
+import styles from '../components/home/home.module.css'
+import blog from '../components/blog/blog.module.css'
+import guide from '../components/guide/guide.module.css'
+import css from '../components/booking/booking.module.css'
 
 const schema = {
   "@context": "https://schema.org",
@@ -12,66 +18,23 @@ const schema = {
   "publisher": ORGANIZATION_REF
 }
 
+const ATOUTS = [
+  'Consultation 100 % gratuite',
+  'Échange personnalisé de 30 min',
+  'Conseils adaptés à votre situation',
+  'Sans engagement',
+  'Réponse sous 24h',
+]
+
+const ETAPES = [
+  { titre: 'Choisissez un créneau', texte: 'Sélectionnez la date et l’heure qui vous conviennent dans le calendrier.' },
+  { titre: 'Remplissez vos informations', texte: 'Indiquez vos coordonnées et décrivez brièvement votre besoin.' },
+  { titre: 'Recevez la confirmation', texte: 'Un email de confirmation avec le lien de la visio vous sera envoyé.' },
+]
+
 export default function Booking() {
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    ;(function (C, A, L) {
-      let p = function (a, ar) {
-        a.q.push(ar)
-      }
-      let d = C.document
-      C.Cal =
-        C.Cal ||
-        function () {
-          let cal = C.Cal
-          let ar = arguments
-          if (!cal.loaded) {
-            cal.ns = {}
-            cal.q = cal.q || []
-            d.head.appendChild(d.createElement('script')).src = A
-            cal.loaded = true
-          }
-          if (ar[0] === L) {
-            const api = function () {
-              p(api, arguments)
-            }
-            const namespace = ar[1]
-            api.q = api.q || []
-            typeof namespace === 'string'
-              ? (cal.ns[namespace] = api) && p(api, ar)
-              : p(cal, ar)
-            return
-          }
-          p(cal, ar)
-        }
-    })(window, 'https://app.cal.eu/embed/embed.js', 'init')
-
-    window.Cal('init', { origin: 'https://app.cal.eu' })
-
-    window.Cal('inline', {
-      elementOrSelector: '#cal-booking-container',
-      calLink: 'rpamcontact',
-      config: {
-        layout: 'month_view',
-        theme: 'light',
-      },
-    })
-
-    window.Cal('ui', {
-      theme: 'light',
-      styles: {
-        branding: {
-          brandColor: '#005153',
-        },
-      },
-      hideEventTypeDetails: false,
-      layout: 'month_view',
-    })
-  }, [])
-
   return (
-    <Layout>
+    <>
       <SEOHead
         title="Réserver un rendez-vous – Consultation gratuite | RPAM"
         description="Réservez votre consultation gratuite avec un conseiller RPAM. Orientation professionnelle, formation sur mesure ou coaching emploi — réponse sous 24h."
@@ -79,140 +42,111 @@ export default function Booking() {
         schema={schema}
       />
 
-      {/* Hero Section */}
-      <section className="booking-hero">
-        <div className="hero-overlay"></div>
-        <div className="hero-pattern"></div>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8">
-              <div className="hero-content">
-                <span className="hero-badge">
-                  <i className="bi bi-calendar-check"></i> Consultation gratuite
-                </span>
-                <h1 className="hero-title">Réservez votre rendez-vous</h1>
-                <p className="hero-subtitle">
-                  Prenez rendez-vous avec un conseiller RPAM pour discuter de vos objectifs professionnels
-                  et découvrir comment nous pouvons vous accompagner.
-                </p>
+      <BlogCadre>
+        <div className={guide.page}>
+          <header className={guide.accroche}>
+            <div className={styles.heroGrille} aria-hidden="true" />
+            <div className={`${blog.large} ${guide.accrocheInterieur} ${css.haut}`}>
+              <div className={guide.accrocheHaut}>
+                <div className={guide.accrocheTexte}>
+                  <p className={styles.signature}>
+                    <span className={styles.points} aria-hidden="true"><i /><i /><i /></span>
+                    Consultation gratuite
+                  </p>
+                  <h1 className={guide.titre}>
+                    Réservez votre{' '}
+                    <span className={styles.insecable}>
+                      rendez-vous
+                      <Ponctuation arc="ambre" className={styles.ponctuation} />
+                    </span>
+                  </h1>
+                  <p className={styles.chapo}>
+                    {insecables('Prenez rendez-vous avec un conseiller RPAM pour discuter de vos objectifs professionnels et découvrir comment nous pouvons vous accompagner.')}
+                  </p>
+                  <ul className={css.atouts}>
+                    {ATOUTS.map((atout) => (
+                      <li key={atout}>
+                        <span aria-hidden="true"><Icone nom="coche" taille={13} epaisseur={3} /></span>
+                        {insecables(atout)}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className={styles.heroBoutons}>
+                    <a href="#agenda" className={`${styles.boutonAmbre} ${styles.ombreAmbre}`}>
+                      <Icone nom="agenda" epaisseur={1.9} /> Choisir mon créneau
+                    </a>
+                    <a href="#ecrire" className={styles.boutonClair}>Nous écrire</a>
+                  </div>
+                </div>
+
+                <aside aria-labelledby="marche-titre" className={css.marche}>
+                  <div className={css.marcheTete}>
+                    <Anneau width="58" height="58" />
+                    <h2 id="marche-titre">{insecables('Comment ça marche ?')}</h2>
+                  </div>
+                  <ol>
+                    {ETAPES.map((etape, i) => (
+                      <li key={etape.titre}>
+                        <span aria-hidden="true">{i + 1}</span>
+                        <div>
+                          <h3>{insecables(etape.titre)}</h3>
+                          <p>{insecables(etape.texte)}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </aside>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </header>
 
-      {/* Main Booking Section */}
-      <section className="booking-main-section">
-        <div className="container">
-          <div className="booking-container">
-            {/* Sidebar */}
-            <div className="booking-sidebar">
-              {/* How it works */}
-              <div className="info-card">
-                <div className="info-card-header">
-                  <div className="info-card-icon">
-                    <i className="bi bi-list-check"></i>
-                  </div>
-                  <h3>Comment ça marche ?</h3>
-                </div>
-                <div className="booking-steps">
-                  <div className="step-item">
-                    <span className="step-number">1</span>
-                    <div className="step-content">
-                      <h4>Choisissez un créneau</h4>
-                      <p>Sélectionnez la date et l&apos;heure qui vous conviennent dans le calendrier.</p>
-                    </div>
-                  </div>
-                  <div className="step-item">
-                    <span className="step-number">2</span>
-                    <div className="step-content">
-                      <h4>Remplissez vos informations</h4>
-                      <p>Indiquez vos coordonnées et décrivez brièvement votre besoin.</p>
-                    </div>
-                  </div>
-                  <div className="step-item">
-                    <span className="step-number">3</span>
-                    <div className="step-content">
-                      <h4>Recevez la confirmation</h4>
-                      <p>Un email de confirmation avec le lien de la visio vous sera envoyé.</p>
-                    </div>
+          <section id="agenda" aria-labelledby="agenda-titre" className={css.agenda}>
+            <div className={blog.large}>
+              <div className={css.carte}>
+                <div className={css.carteTete}>
+                  <span className={guide.pictogramme} aria-hidden="true"><Icone nom="agenda" taille={22} epaisseur={1.9} /></span>
+                  <div>
+                    <h2 id="agenda-titre">Sélectionnez votre créneau</h2>
+                    <p>Choisissez la date et l’heure qui vous conviennent le mieux.</p>
                   </div>
                 </div>
-              </div>
-
-              {/* Benefits */}
-              <div className="benefits-card">
-                <h3><i className="bi bi-star-fill"></i> Ce que vous obtenez</h3>
-                <ul className="benefit-list">
-                  <li>
-                    <i className="bi bi-check-circle-fill"></i>
-                    Consultation 100% gratuite
-                  </li>
-                  <li>
-                    <i className="bi bi-check-circle-fill"></i>
-                    Échange personnalisé de 30 min
-                  </li>
-                  <li>
-                    <i className="bi bi-check-circle-fill"></i>
-                    Conseils adaptés à votre situation
-                  </li>
-                  <li>
-                    <i className="bi bi-check-circle-fill"></i>
-                    Sans engagement
-                  </li>
-                  <li>
-                    <i className="bi bi-check-circle-fill"></i>
-                    Réponse sous 24h
-                  </li>
-                </ul>
-              </div>
-
-              {/* Testimonial */}
-              <div className="testimonial-mini">
-                <div className="testimonial-mini-content">
-                  <div className="testimonial-avatar">
-                    <i className="bi bi-person-fill"></i>
-                  </div>
-                  <div className="testimonial-text">
-                    <p>&quot;Le premier rendez-vous m&apos;a permis de clarifier mes objectifs. L&apos;équipe est très à l&apos;écoute !&quot;</p>
-                    <span className="testimonial-author">— Marie L., Paris</span>
-                  </div>
-                </div>
+                <Agenda />
               </div>
             </div>
+          </section>
 
-            {/* Calendar */}
-            <div className="calendar-card">
-              <div className="calendar-header">
-                <div className="calendar-header-content">
-                  <h2><i className="bi bi-calendar3 me-2"></i>Sélectionnez votre créneau</h2>
-                  <p>Choisissez la date et l&apos;heure qui vous conviennent le mieux</p>
-                </div>
-              </div>
-              <div className="calendar-body">
-                {/* Cal.com Inline Embed */}
-                <div id="cal-booking-container"></div>
-              </div>
-
-              {/* Contact Alternative */}
-              <div className="contact-alternative">
-                <div className="contact-alternative-text">
-                  <h4>Vous préférez nous contacter directement ?</h4>
+          <section id="ecrire" aria-labelledby="ecrire-titre" className={css.ecrire}>
+            <div className={blog.large}>
+              <div className={css.contact}>
+                <Anneau r={40} epaisseur={1.6} trait="76 175" couleurs={{ cyan: '#12c5d6', ambre: '#ecab23' }} className={css.contactAnneau} />
+                <div className={css.contactTexte}>
+                  <p className={styles.surtitreAmbre}>Autre possibilité</p>
+                  <h2 id="ecrire-titre" className={styles.titreMoyen}>{insecables('Vous préférez nous écrire ?')}</h2>
                   <p>Notre équipe est disponible pour répondre à vos questions.</p>
                 </div>
-                <div className="contact-methods">
-                  <a href="mailto:contact@rpam.fr" className="contact-btn" title="Email">
-                    <i className="bi bi-envelope-fill"></i>
+                <div className={css.moyens}>
+                  <a href="mailto:contact@rpam.fr" className={css.moyen}>
+                    <span aria-hidden="true"><i className="bi bi-envelope" /></span>
+                    <span>
+                      <small>Par email</small>
+                      <strong>contact@rpam.fr</strong>
+                    </span>
+                    <Icone nom="fleche" taille={17} epaisseur={2.2} />
                   </a>
-                  <a href="https://wa.me/33636415370" className="contact-btn" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-                    <i className="bi bi-whatsapp"></i>
+                  <a href="https://wa.me/33636415370" className={css.moyen} target="_blank" rel="noopener noreferrer">
+                    <span aria-hidden="true"><i className="bi bi-whatsapp" /></span>
+                    <span>
+                      <small>Sur WhatsApp</small>
+                      <strong>Envoyer un message</strong>
+                    </span>
+                    <Icone nom="fleche" taille={17} epaisseur={2.2} />
                   </a>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
-    </Layout>
+      </BlogCadre>
+    </>
   )
 }

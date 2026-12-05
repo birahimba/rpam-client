@@ -71,8 +71,9 @@ R : Oui, RPAM propose une consultation gratuite. Réservation sur https://www.rp
 ## Ressources
 
 - [Accueil](https://www.rpam.fr/) : Présentation du cabinet
-- [Services](https://www.rpam.fr/services) : Vue d'ensemble des 3 offres
+- [Guidance](https://www.rpam.fr/guidance) : Bilan de compétences et orientation, avec un coach sur rendez-vous
+- [Up Training](https://www.rpam.fr/up-training) : Formations sur mesure, avec un coach sur rendez-vous
+- [JobGetting](https://www.rpam.fr/job-getting) : Recherche d'emploi, suivie en ligne sur RPAM Connect
 - [À propos](https://www.rpam.fr/about) : Mission et valeurs
 - [Blog](https://www.rpam.fr/blogs) : Articles sur l'orientation, le coaching et l'emploi
-- [Actualités](https://www.rpam.fr/news) : Tendances du marché de l'emploi
 - [Réserver](https://www.rpam.fr/booking) : Consultation gratuite

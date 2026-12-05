@@ -1,0 +1,82 @@
+/* Page « Réserver un appel », au design de l'accueil.
+ *
+ * Elle s'affiche dans le cadre du blog et reprend le haut de page des guides :
+ * les sélecteurs « div .x » l'emportent sur la remise à zéro de .racine. */
+
+div .haut.haut { padding-bottom: 64px; }
+
+/* ---------- Ce que vous obtenez ---------- */
+div .atouts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 11px 32px; margin: 0; padding: 0; list-style: none; }
+div .atouts li { display: flex; align-items: center; gap: 11px; margin: 0; padding: 0; font-size: 15.5px; font-weight: 500; line-height: 1.45; color: #1d3c3e; }
+.atouts li > span { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ambre); color: var(--encre); }
+
+/* ---------- Comment ça marche ---------- */
+.marche { display: flex; flex-direction: column; gap: 8px; padding: 26px 28px 10px; border-radius: 28px; background: #ffffff; border: 1px solid var(--trait); box-shadow: 0 40px 70px -48px rgba(5, 42, 44, 0.5); }
+.marcheTete { display: flex; align-items: center; gap: 16px; padding-bottom: 12px; }
+.marcheTete > svg { flex: none; }
+div .marche h2 { font-size: 23px; line-height: 1.2; letter-spacing: -0.015em; color: var(--encre); }
+div .marche ol { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+div .marche li { display: flex; align-items: flex-start; gap: 16px; margin: 0; padding: 18px 0; border-top: 1px solid var(--trait); }
+.marche li > span { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #dcefec; font-family: var(--titres); font-size: 17px; font-weight: 700; color: var(--sarcelle); }
+.marche li > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+div .marche h3 { font-size: 17px; line-height: 1.4; color: var(--encre); }
+div .marche p { font-size: 14.5px; line-height: 1.6; color: var(--doux); }
+.marche li:last-child > span { background: var(--encre); color: var(--ambre); }
+
+/* ---------- Agenda ---------- */
+div .agenda { padding: 72px 0 0; scroll-margin-top: 28px; }
+.carte { overflow: hidden; border-radius: 28px; background: #ffffff; border: 1px solid var(--trait); box-shadow: 0 50px 80px -56px rgba(5, 42, 44, 0.55); }
+.carteTete { display: flex; align-items: center; gap: 18px; padding: 26px 30px; border-bottom: 1px solid var(--trait); background: var(--brume); }
+.carteTete > div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+div .carteTete h2 { font-size: clamp(21px, 2.2vw, 28px); line-height: 1.22; letter-spacing: -0.022em; color: var(--encre); }
+div .carteTete p { font-size: 15.5px; line-height: 1.55; color: var(--doux); }
+.calendrier { width: 100%; min-height: 560px; padding: 18px 12px; }
+div .secours { padding: 16px 30px; border-top: 1px solid var(--trait); font-size: 14px; line-height: 1.6; text-align: center; color: var(--doux); }
+div .secours a { font-weight: 600; color: var(--sarcelle); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Nous écrire ---------- */
+div .ecrire { padding: 56px 0 104px; scroll-margin-top: 48px; }
+.contact { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 56px; border-radius: 28px; background: var(--encre); color: #ffffff; }
+.contactAnneau { position: absolute; left: -190px; bottom: -280px; width: 480px; height: 480px; opacity: 0.45; pointer-events: none; }
+.contactTexte { position: relative; display: flex; flex-direction: column; gap: 14px; }
+div .contact .contactTexte h2 { color: #ffffff; }
+div .contact .contactTexte > p:last-child { font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, 0.8); }
+.moyens { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.moyen { display: flex; align-items: center; gap: 18px; min-width: 0; padding: 18px 22px; border-radius: 22px; background: #ffffff; transition: translate 0.25s ease; }
+div .moyen,
+div .moyen:hover { color: var(--encre); }
+.moyen:hover { translate: 0 -3px; }
+.moyen > span:first-child { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 16px; background: #dcefec; font-size: 20px; color: var(--sarcelle); }
+div .moyen i { line-height: 1; }
+.moyen > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+div .moyen small { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sarcelle); }
+.moyen strong { overflow-wrap: anywhere; font-family: var(--titres); font-size: 18px; line-height: 1.35; }
+.moyen > svg { flex: none; }
+
+/* ---------- Écrans moyens ---------- */
+@media (max-width: 980px) {
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 40px 32px; }
+}
+
+/* ---------- Téléphones ---------- */
+@media (max-width: 760px) {
+  div .haut.haut { padding-bottom: 40px; }
+  div .atouts { grid-template-columns: minmax(0, 1fr); }
+  .marche { padding: 20px 20px 4px; border-radius: 22px; }
+  div .agenda { padding-top: 36px; }
+  div .agenda > div { padding: 0 12px; }
+  .carte { border-radius: 22px; }
+  .carteTete { gap: 14px; padding: 20px; }
+  .calendrier { min-height: 480px; padding: 8px 0; }
+  div .secours { padding: 14px 18px; }
+  div .ecrire { padding: 36px 0 64px; }
+  .contact { padding: 30px 20px; border-radius: 22px; }
+  .moyen { gap: 14px; padding: 14px; }
+  .moyen > span:first-child { width: 42px; height: 42px; border-radius: 14px; }
+  .moyen strong { font-size: 16px; }
+}
+
+/* Très petits écrans : l'adresse email tient sur une ligne sans la flèche. */
+@media (max-width: 360px) {
+  .moyen > svg { display: none; }
+}

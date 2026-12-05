@@ -10,7 +10,6 @@ const COLONNES = [
       { href: '/guidance', label: 'Guidance' },
       { href: '/up-training', label: 'Up Training' },
       { href: '/job-getting', label: 'JobGetting' },
-      { href: '/services', label: 'Tous nos services' },
     ],
   },
   {
@@ -35,7 +34,6 @@ const COLONNES = [
     liens: [
       { href: '/about', label: 'Qui sommes-nous' },
       { href: '/blogs', label: 'Blog' },
-      { href: '/news', label: 'Actualités' },
       { href: '/booking', label: 'Réserver un appel' },
     ],
   },

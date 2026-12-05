@@ -526,7 +526,7 @@ export default function JobGetting() {
               <div className="row g-3">
                 {/* Article 1 — CV & ATS */}
                 <div className="col-12 col-md-6" data-aos="fade-up">
-                  <Link href="/blog/cv-ats-2025" className="svc-article-card">
+                  <Link href="/cv-ats" className="svc-article-card">
                     <div className="svc-article-banner" style={{ background: 'linear-gradient(135deg,#005153,#007a7d)' }}>
                       <i className="fas fa-file-alt"></i>
                     </div>
@@ -534,13 +534,13 @@ export default function JobGetting() {
                       <span className="svc-article-tag">CV &amp; Candidature</span>
                       <h3 className="svc-article-title">Comment rédiger un CV qui passe les filtres ATS en 2026 ?</h3>
                       <p className="svc-article-excerpt">Mots-clés, structure, format : optimisez votre CV pour les logiciels de recrutement et décrochez plus d&apos;entretiens.</p>
-                      <span className="svc-article-cta">Lire l&apos;article <i className="fas fa-arrow-right"></i></span>
+                      <span className="svc-article-cta">Lire le guide <i className="fas fa-arrow-right"></i></span>
                     </div>
                   </Link>
                 </div>
                 {/* Article 2 — IA & Recrutement */}
                 <div className="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                  <Link href="/blog/se-former-intelligence-artificielle-travail-2025" className="svc-article-card">
+                  <Link href="/formation-ia" className="svc-article-card">
                     <div className="svc-article-banner" style={{ background: 'linear-gradient(135deg,#c78f00,#ecab23)' }}>
                       <i className="fas fa-robot"></i>
                     </div>
@@ -548,7 +548,7 @@ export default function JobGetting() {
                       <span className="svc-article-tag svc-article-tag--gold">IA &amp; Recrutement</span>
                       <h3 className="svc-article-title">IA et marché de l&apos;emploi : les compétences qui font la différence</h3>
                       <p className="svc-article-excerpt">Comprendre les outils IA pour mieux valoriser votre profil et répondre aux attentes des recruteurs en 2026.</p>
-                      <span className="svc-article-cta">Lire l&apos;article <i className="fas fa-arrow-right"></i></span>
+                      <span className="svc-article-cta">Lire le guide <i className="fas fa-arrow-right"></i></span>
                     </div>
                   </Link>
                 </div>

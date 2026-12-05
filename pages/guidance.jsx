@@ -530,7 +530,7 @@ export default function Guidance() {
                 </div>
                 {/* Article 2 — IA au travail */}
                 <div className="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                  <Link href="/blog/se-former-intelligence-artificielle-travail-2025" className="svc-article-card">
+                  <Link href="/formation-ia" className="svc-article-card">
                     <div className="svc-article-banner" style={{ background: 'linear-gradient(135deg,#c78f00,#ecab23)' }}>
                       <i className="fas fa-robot"></i>
                     </div>
@@ -538,7 +538,7 @@ export default function Guidance() {
                       <span className="svc-article-tag svc-article-tag--gold">IA &amp; Marché du travail</span>
                       <h3 className="svc-article-title">Se former à l&apos;IA au travail : guide pratique 2026</h3>
                       <p className="svc-article-excerpt">Comprendre les évolutions du marché et les nouvelles compétences attendues pour orienter votre projet professionnel.</p>
-                      <span className="svc-article-cta">Lire l&apos;article <i className="fas fa-arrow-right"></i></span>
+                      <span className="svc-article-cta">Lire le guide <i className="fas fa-arrow-right"></i></span>
                     </div>
                   </Link>
                 </div>

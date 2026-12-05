@@ -10,7 +10,6 @@ const COLONNES = [
       { href: '/guidance', label: 'Guidance' },
       { href: '/up-training', label: 'Up Training' },
       { href: '/job-getting', label: 'JobGetting' },
-      { href: '/services', label: 'Tous nos services' },
     ],
   },
   {

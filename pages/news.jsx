@@ -319,8 +319,8 @@ export default function News() {
                 <i className="fas fa-calendar-alt"></i>
                 Réserver ma consultation gratuite
               </Link>
-              <Link href="/services" className="news-cta-btn-secondary">
-                Voir nos services
+              <Link href="/#accompagnements" className="news-cta-btn-secondary">
+                Voir nos accompagnements
               </Link>
             </div>
           </div>

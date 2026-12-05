@@ -12,6 +12,7 @@ import styles from '../components/home/home.module.css'
 import { POLICES } from '../components/home/polices'
 import { fetchArticles } from '../lib/blog-api'
 import { CAPTURES_CONNECT } from '../lib/connect-screens'
+import { EQUIPE } from '../lib/equipe'
 import { ORGANIZATION_REF, WEBSITE_ID } from '../lib/organization'
 
 const INSCRIPTION = 'https://connect.rpam.fr/register'
@@ -85,27 +86,6 @@ const VUES_CONNECT = [
   { cle: 'parcours', titre: 'Votre parcours', legende: 'chaque étape, détaillée', alt: 'RPAM Connect : le parcours d’accompagnement, étape par étape' },
   { cle: 'taches', titre: 'Vos tâches', legende: 'ce qu’il reste à faire', alt: 'RPAM Connect : la liste des tâches à réaliser' },
   { cle: 'coach', titre: 'Votre coach', legende: 'un interlocuteur dédié', alt: 'RPAM Connect : la fiche du coach dédié, avec l’envoi de message' },
-]
-
-const EQUIPE = [
-  {
-    nom: 'Vianney Nzoche',
-    role: 'Co-fondateur et CEO · Consultant IT et coach professionnel',
-    photo: '/images/df82eca3-e1db-4cfe-9941-5a2300618155.jpeg',
-    largeur: 400,
-    hauteur: 549,
-    position: 'center 18%',
-    linkedin: 'https://www.linkedin.com/in/arnaud-vianney-pombou-nzoche/',
-  },
-  {
-    nom: 'Elhadj Ba',
-    role: 'Co-fondateur et CTO · Consultant IT et expert SI',
-    photo: '/images/elhadj.png',
-    largeur: 400,
-    hauteur: 402,
-    position: 'center',
-    linkedin: 'https://www.linkedin.com/in/elhadjbirahimba/',
-  },
 ]
 
 const QUESTIONS = [

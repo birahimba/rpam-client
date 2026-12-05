@@ -4,6 +4,8 @@ const nextConfig = {
   images: {
     // 90 sert aux captures de RPAM Connect, dont le petit texte doit rester net.
     qualities: [75, 90],
+    // Couvertures d'articles envoyées depuis rpam-connect (voir components/blog/Couverture.jsx).
+    remotePatterns: [{ protocol: 'https', hostname: '*.ufs.sh', pathname: '/f/**' }],
   },
   async headers() {
     return [

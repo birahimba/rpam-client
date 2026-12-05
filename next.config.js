@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
+  images: {
+    // 90 sert aux captures de RPAM Connect, dont le petit texte doit rester net.
+    qualities: [75, 90],
+  },
   async headers() {
     return [
       {

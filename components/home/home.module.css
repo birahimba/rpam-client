@@ -109,7 +109,7 @@
 .siEtroit { display: none; }
 
 /* ---------- Navigation ---------- */
-.navZone { position: relative; z-index: 20; padding-top: 20px; }
+.navZone { position: relative; z-index: 20; min-height: 86px; padding-top: 20px; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 10px 10px 10px 20px; border-radius: 999px; background: #ffffff; border: 1px solid var(--trait); box-shadow: 0 10px 30px -18px rgba(5, 42, 44, 0.25); }
 .navLogo { display: flex; }
 .logo { display: flex; align-items: center; gap: 12px; }
@@ -117,11 +117,13 @@
 .logoPam { font-family: Montserrat, sans-serif !important; font-weight: 700; font-size: 21px; line-height: 1; margin-left: 1px; }
 .logoFilet { width: 1px; height: 26px; background: currentColor; opacity: 0.22 !important; }
 .logoBaseline { font-family: Montserrat, sans-serif !important; font-size: 8.5px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.45; text-transform: uppercase; }
-.navLiens { display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 500; }
-.navLien { padding: 8px 13px; border-radius: 999px; white-space: nowrap; }
+.navLiens { position: relative; display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 500; }
+.navLien { position: relative; padding: 8px 13px; border-radius: 999px; white-space: nowrap; }
 .racine .navLien,
 .racine .navLien:hover { color: #1d3c3e; }
-.racine .navLien:hover { background: var(--brume); }
+.racine .navLien[aria-current] { color: var(--sarcelle); }
+.racine .navLien:active { scale: 0.94; }
+.racine .menuLien[aria-current] { background: #e4f2f0; color: var(--sarcelle); font-weight: 600; }
 .navActions { display: flex; align-items: center; gap: 6px; }
 .navConnexion,
 .navBouton { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 600; white-space: nowrap; }
@@ -621,6 +623,102 @@
 .menuPanneau:not([hidden]) { animation: entre 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .questionsListe details[open] p { animation: entre 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .barreMobile { animation: entre 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards; }
+
+/* ---------- Navigation animée ---------- */
+/* Le repère glisse d'un lien à l'autre, au survol, au clic et au défilement. */
+.repere {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: 999px;
+  background: #e4f2f0;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), width 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.25s ease;
+}
+.repere::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 16px; height: 3px; margin-left: -8px; border-radius: 3px; background: var(--ambre); }
+.repere[data-visible] { opacity: 1; }
+.navLien { transition: color 0.25s ease, scale 0.15s ease; }
+
+/* La barre reste accrochée en haut une fois la page descendue. */
+.nav { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+.navZone[data-flottant] .nav {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  width: calc(100% - 48px);
+  max-width: 1232px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -20px rgba(5, 42, 44, 0.42);
+}
+.navZone[data-flottant] .menuPanneau { position: fixed; top: 86px; max-width: 1232px; max-height: calc(100vh - 180px); margin: 0 auto; overflow-y: auto; }
+
+/* Arrivée sur une section après un clic. */
+@keyframes arrive { from { translate: 0 38px; } }
+@keyframes balaie { from { scale: 0 1; } 55% { scale: 1 1; filter: opacity(1); } to { scale: 1 1; filter: opacity(0); } }
+.sectionBlanche,
+.sectionBrume { position: relative; }
+.racine section:focus,
+.racine main:focus { outline: none; }
+.racine section[data-arrivee] > .contenu { animation: arrive 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.racine section[data-arrivee]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ambre), var(--cyan), var(--sarcelle));
+  transform-origin: left;
+  animation: balaie 1.25s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* ---------- Retour en haut ---------- */
+.retourHaut {
+  position: fixed;
+  z-index: 95;
+  right: 34px;
+  bottom: 106px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--encre);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 14px 28px -12px rgba(5, 42, 44, 0.6);
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 18px;
+  scale: 0.7;
+  transition: opacity 0.3s ease, translate 0.45s cubic-bezier(0.34, 1.5, 0.64, 1), scale 0.45s cubic-bezier(0.34, 1.5, 0.64, 1), visibility 0s linear 0.45s;
+}
+.retourHaut[data-visible] { visibility: visible; opacity: 1; translate: 0 0; scale: 1; transition-delay: 0s; }
+.retourHaut:hover { translate: 0 -3px; }
+.retourHaut:focus-visible { outline: 3px solid var(--ambre); outline-offset: 3px; }
+.retourAnneau { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.retourAnneau circle { fill: none; stroke-width: 3; stroke: rgba(255, 255, 255, 0.18); }
+.retourAnneau circle:last-child { stroke: var(--ambre); stroke-linecap: round; stroke-dasharray: 144.5; stroke-dashoffset: calc(144.5 * (1 - var(--progres, 0))); }
+.retourFleche { position: relative; }
+@keyframes elan { 0%, 100% { translate: 0 0; } 45% { translate: 0 -5px; } }
+.retourHaut:hover .retourFleche { animation: elan 0.8s ease-in-out infinite; }
+
+@media (max-width: 760px) {
+  .navZone { min-height: 70px; }
+  .navZone[data-flottant] .nav { width: calc(100% - 40px); }
+  .navZone[data-flottant] .menuPanneau { top: 78px; max-height: calc(100vh - 180px); }
+  .retourHaut { right: 16px; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
+}
 
 /* Le visiteur qui demande moins d'animations voit la page immobile. */
 @media (prefers-reduced-motion: reduce) {

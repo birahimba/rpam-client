@@ -78,6 +78,7 @@ export function Logo({ styles, surFondSombre = false }) {
 
 const TRACES = {
   fleche: <path d="M5 12h14M13 6l6 6-6 6" />,
+  haut: <path d="M12 19V5M6 11l6-6 6 6" />,
   agenda: (
     <>
       <rect x="3" y="4" width="18" height="18" rx="2" />

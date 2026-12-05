@@ -60,7 +60,7 @@ function Titre({ children }) {
 
 export default function MentionsLegales() {
   return (
-    <Layout activePage="mentions-legales">
+    <Layout>
       <SEOHead
         title="Mentions légales | RPAM"
         description="Mentions légales du site rpam.fr : éditeur, hébergeur, propriété intellectuelle, données personnelles et médiation."

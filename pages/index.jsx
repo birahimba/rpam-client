@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
 import SEOHead from '../components/SEOHead'
 import HomeHeader, { Annonce } from '../components/home/HomeHeader'
 import HomeFooter from '../components/home/HomeFooter'
@@ -10,12 +9,10 @@ import RetourHaut from '../components/home/RetourHaut'
 import { useAncres } from '../components/home/defilement'
 import { Anneau, Ponctuation, Icone, IconeLinkedIn, COULEURS } from '../components/home/brand'
 import styles from '../components/home/home.module.css'
+import { POLICES } from '../components/home/polices'
 import { fetchArticles } from '../lib/blog-api'
 import { CAPTURES_CONNECT } from '../lib/connect-screens'
 import { ORGANIZATION_REF, WEBSITE_ID } from '../lib/organization'
-
-const titres = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--police-titres', display: 'swap' })
-const texte = Inter({ subsets: ['latin'], variable: '--police-texte', display: 'swap' })
 
 const INSCRIPTION = 'https://connect.rpam.fr/register'
 
@@ -582,7 +579,7 @@ export default function Home({ articles }) {
   useAncres(racine)
 
   return (
-    <div ref={racine} className={`${titres.variable} ${texte.variable} ${styles.racine}`}>
+    <div ref={racine} className={`${POLICES} ${styles.racine}`}>
       <SEOHead
         title="RPAM – Coaching professionnel, bilan de compétences et orientation | France"
         description="RPAM : coaching professionnel en France. Bilan de compétences, montée en compétences et recherche d’emploi, avec un coach sur rendez-vous ou en ligne sur RPAM Connect."

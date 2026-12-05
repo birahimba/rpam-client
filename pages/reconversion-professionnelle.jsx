@@ -102,7 +102,7 @@ export default function ReconversionProfessionnelle() {
   const [openFaq, setOpenFaq] = useState('faq1')
 
   return (
-    <Layout activePage="guidance">
+    <Layout>
       <SEOHead
         title="Reconversion professionnelle en 2026 : guide complet | RPAM"
         description="Tout savoir sur la reconversion professionnelle : étapes, financement CPF, secteurs porteurs, bilan de compétences. RPAM vous accompagne à 30, 40 ou 50 ans."

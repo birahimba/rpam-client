@@ -1,0 +1,14 @@
+/* En-tête et pied de page de l'accueil, posés sur les autres pages.
+ *
+ * Seuls ces deux blocs reçoivent la remise à zéro de home.module.css (.racine) :
+ * le contenu des pages garde les styles du thème. Les sélecteurs « div.… »
+ * l'emportent sur les réglages que .racine réserve à l'accueil sur téléphone
+ * (fond sombre et marge sous la barre d'action). */
+
+div.entete { position: relative; z-index: 1000; padding-bottom: 0; background: transparent; }
+div.pied { padding-bottom: 0; background: #031f21; }
+
+/* La barre n'a pas de hauteur propre : elle flotte sur le haut de page, dans la
+ * réserve que les pages laissaient à l'ancien en-tête fixe. Toute page doit donc
+ * commencer par au moins 110 px de vide sur ordinateur, 90 px sur téléphone. */
+.barre { height: 0; }

@@ -62,7 +62,7 @@ const schema = [
 
 export default function JobGetting() {
   return (
-    <Layout activePage="job-getting">
+    <Layout>
       <SEOHead
         title="Job Getting – Coaching emploi, CV &amp; entretiens | RPAM"
         description="Coaching emploi et recherche d'emploi avec RPAM : optimisation CV et profil LinkedIn, préparation aux entretiens d'embauche, reconversion professionnelle. Trouvez votre emploi idéal."

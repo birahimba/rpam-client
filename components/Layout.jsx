@@ -1,13 +1,27 @@
-import Navbar from './Navbar'
-import Footer from './Footer'
+import HomeHeader, { Annonce } from './home/HomeHeader'
+import HomeFooter from './home/HomeFooter'
+import { POLICES } from './home/polices'
+import styles from './home/home.module.css'
+import gabarit from './Layout.module.css'
 
-export default function Layout({ children, activePage }) {
+const DESIGN = `${POLICES} ${styles.racine}`
+
+export default function Layout({ children }) {
 
   return (
     <>
-      <Navbar activePage={activePage} />
+      <div className={`${DESIGN} ${gabarit.entete}`}>
+        <Annonce styles={styles} />
+        <div className={gabarit.barre}>
+          <div className={styles.contenu}>
+            <HomeHeader styles={styles} base="/" />
+          </div>
+        </div>
+      </div>
       {children}
-      <Footer />
+      <div className={`${DESIGN} ${gabarit.pied}`}>
+        <HomeFooter styles={styles} />
+      </div>
 
       {/* Scroll progress */}
       <div className="scroll-progress d-none d-xxl-block">

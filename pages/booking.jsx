@@ -71,7 +71,7 @@ export default function Booking() {
   }, [])
 
   return (
-    <Layout activePage="booking">
+    <Layout>
       <SEOHead
         title="Réserver un rendez-vous – Consultation gratuite | RPAM"
         description="Réservez votre consultation gratuite avec un conseiller RPAM. Orientation professionnelle, formation sur mesure ou coaching emploi — réponse sous 24h."

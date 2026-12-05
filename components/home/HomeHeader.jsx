@@ -103,7 +103,8 @@ export function Annonce({ styles }) {
   )
 }
 
-export default function HomeHeader({ styles }) {
+/** `base` précède les ancres : vide sur l'accueil, « / » depuis les autres pages. */
+export default function HomeHeader({ styles, base = '' }) {
   const [ouvert, setOuvert] = useState(false)
   const [survol, setSurvol] = useState(null)
   const zone = useRef(null)
@@ -111,6 +112,7 @@ export default function HomeHeader({ styles }) {
   const { flottant, actif } = useSuivi(zone)
   const repere = useRepere(liste, survol ?? actif)
   const fermer = () => setOuvert(false)
+  const liens = LIENS.map((lien) => (lien.href.startsWith('#') ? { ...lien, href: base + lien.href } : lien))
 
   useEffect(() => {
     if (!ouvert) return undefined
@@ -133,7 +135,7 @@ export default function HomeHeader({ styles }) {
             data-visible={repere?.visible ? '' : undefined}
             style={repere ? { translate: `${repere.x}px 0`, width: repere.largeur } : undefined}
           />
-          {LIENS.map((lien) => (
+          {liens.map((lien) => (
             <Lien
               key={lien.href}
               href={lien.href}
@@ -172,7 +174,7 @@ export default function HomeHeader({ styles }) {
       </nav>
 
       <div id="menu-accueil" className={styles.menuPanneau} hidden={!ouvert}>
-        {LIENS.map((lien) => (
+        {liens.map((lien) => (
           <Lien
             key={lien.href}
             href={lien.href}

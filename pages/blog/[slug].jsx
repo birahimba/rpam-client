@@ -134,7 +134,7 @@ export default function BlogPost({ frontmatter, content, slug, toc, faqs, pillar
   }, [])
 
   return (
-    <Layout activePage="blogs">
+    <Layout>
       <SEOHead
         title={`${frontmatter.title} | RPAM`}
         description={frontmatter.excerpt}
@@ -149,7 +149,7 @@ export default function BlogPost({ frontmatter, content, slug, toc, faqs, pillar
         <div id="reading-progress" className="reading-progress-bar" />
       </div>
 
-      <section className="pt-0 pb-0 bg-very-light-gray top-space-margin">
+      <section className="sous-la-barre pb-0 bg-very-light-gray top-space-margin">
         <div className="container">
           <div className="row">
 

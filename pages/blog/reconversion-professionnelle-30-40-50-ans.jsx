@@ -100,7 +100,7 @@ const badgeStyle = { background: 'var(--base-color,#005153)', color: '#fff', pad
 
 export default function ReconversionArticle() {
   return (
-    <Layout activePage="blogs">
+    <Layout>
       <SEOHead
         title="Reconversion professionnelle à 30, 40 ou 50 ans : par où commencer en 2026 ? | RPAM"
         description="Reconversion professionnelle à 30, 40 ou 50 ans : découvrez les étapes concrètes pour réussir votre changement de carrière en 2026, les aides disponibles et les erreurs à éviter."
@@ -110,7 +110,7 @@ export default function ReconversionArticle() {
         schema={schema}
       />
 
-      <section className="pt-0 pb-0 bg-very-light-gray top-space-margin">
+      <section className="sous-la-barre pb-0 bg-very-light-gray top-space-margin">
         <div className="container">
           <div className="row">
             {/* Article */}

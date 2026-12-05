@@ -185,7 +185,6 @@ export default function HomeHeader({ styles, base = '' }) {
             {lien.label}
           </Lien>
         ))}
-        <Link href="/news" onClick={fermer} className={styles.menuLien}>Actualités</Link>
         <a href="https://connect.rpam.fr/login" className={styles.menuLien}>Se connecter</a>
         <Link href="/booking" onClick={fermer} className={styles.boutonSombre}>
           Réserver un appel

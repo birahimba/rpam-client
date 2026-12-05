@@ -76,5 +76,4 @@ R : Oui, RPAM propose une consultation gratuite. Réservation sur https://www.rp
 - [JobGetting](https://www.rpam.fr/job-getting) : Recherche d'emploi, suivie en ligne sur RPAM Connect
 - [À propos](https://www.rpam.fr/about) : Mission et valeurs
 - [Blog](https://www.rpam.fr/blogs) : Articles sur l'orientation, le coaching et l'emploi
-- [Actualités](https://www.rpam.fr/news) : Tendances du marché de l'emploi
 - [Réserver](https://www.rpam.fr/booking) : Consultation gratuite

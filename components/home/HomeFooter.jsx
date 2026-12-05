@@ -34,7 +34,6 @@ const COLONNES = [
     liens: [
       { href: '/about', label: 'Qui sommes-nous' },
       { href: '/blogs', label: 'Blog' },
-      { href: '/news', label: 'Actualités' },
       { href: '/booking', label: 'Réserver un appel' },
     ],
   },

@@ -30,6 +30,8 @@ const nextConfig = {
       },
       // La page « Services » a été retirée : ses visiteurs arrivent sur les accompagnements de l'accueil.
       { source: '/services', destination: '/#accompagnements', permanent: true },
+      // La page « Actualités » a été retirée : ses visiteurs arrivent sur le blog.
+      { source: '/news', destination: '/blogs', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/:path*.html', destination: '/:path*', permanent: true },
     ]

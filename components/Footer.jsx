@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { useState } from 'react'
+import { subscribeEmail } from '../lib/newsletter'
 
 function NewsletterForm() {
   const [email, setEmail] = useState('')
@@ -8,17 +9,9 @@ function NewsletterForm() {
   async function handleSubmit(e) {
     e.preventDefault()
     setStatus('loading')
-    try {
-      const r = await fetch('https://formspree.io/f/mojpjpwq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, source: 'Newsletter footer' }),
-      })
-      setStatus(r.ok ? 'success' : 'error')
-      if (r.ok) setEmail('')
-    } catch {
-      setStatus('error')
-    }
+    const ok = await subscribeEmail(email, 'Newsletter footer')
+    setStatus(ok ? 'success' : 'error')
+    if (ok) setEmail('')
   }
 
   return (
@@ -133,6 +126,11 @@ export default function Footer() {
           </div>
           <div className="col-md-8 text-md-end order-1 order-md-2 text-center text-md-end sm-mb-10px">
             <ul className="footer-navbar sm-lh-normal">
+              <li>
+                <Link href="/mentions-legales" className="nav-link">
+                  Mentions légales
+                </Link>
+              </li>
               <li>
                 <a href="/docs/Politique_de_confidentialite_RPAM_v2.pdf" className="nav-link" target="_blank" rel="noopener" aria-label="Ouvrir la Politique de confidentialité (PDF)">
                   Politique de confidentialité

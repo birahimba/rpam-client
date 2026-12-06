@@ -221,10 +221,10 @@ function QuiEstRpam() {
 
         <div {...apparition()}>
           <Image
-            src="/images/up-training@2x.jpg"
-            alt="Un groupe en séance de formation"
-            width={1024}
-            height={784}
+            src="/images/slide2.jpg"
+            alt="Des participants réunis lors d’un événement professionnel"
+            width={1920}
+            height={1200}
             sizes="(max-width: 1280px) 100vw, 1232px"
             className={styles.banniere}
           />

@@ -379,12 +379,16 @@ function Equipe() {
         <div className={styles.portraits}>
           {EQUIPE.map((p, i) => (
             <figure key={p.nom} {...apparition(120 + i * 140)}>
-              <Image src={p.photo} alt={`Portrait de ${p.nom}`} width={p.largeur} height={p.hauteur} sizes="(max-width: 760px) 100vw, 320px" style={{ objectPosition: p.position }} />
-              <figcaption>
-                <span><strong>{p.nom}</strong><small>{p.role}</small></span>
+              <div className={styles.medaillon}>
+                <Anneau r={48} epaisseur={1} trait="90 212" className={styles.anneauPortrait} />
+                <Image src={p.photo} alt={`Portrait de ${p.nom}`} width={p.largeur} height={p.hauteur} sizes="(max-width: 760px) 50vw, 288px" style={{ objectPosition: p.position }} />
                 <a href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Profil LinkedIn de ${p.nom}`}>
                   <IconeLinkedIn />
                 </a>
+              </div>
+              <figcaption>
+                <strong>{p.nom}</strong>
+                <small>{p.role}</small>
               </figcaption>
             </figure>
           ))}

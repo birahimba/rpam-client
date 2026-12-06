@@ -404,7 +404,7 @@ export default function About() {
                   style={{ background: 'linear-gradient(135deg, #ecab23 0%, #f7931e 100%)', padding: '30px', textAlign: 'center' }}>
                   <div className="team-photo-wrapper"
                     style={{ width: '140px', height: '140px', borderRadius: '50%', overflow: 'hidden', border: '5px solid rgba(255,255,255,0.3)', margin: '0 auto' }}>
-                    <img src="/images/df82eca3-e1db-4cfe-9941-5a2300618155.jpeg" alt="Vianney NZOCHE" loading="lazy"
+                    <img src="/images/vianney-nb.webp" alt="Vianney NZOCHE" loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <h4 className="fw-700 text-white mt-3 mb-1">Vianney NZOCHE</h4>
@@ -452,7 +452,7 @@ export default function About() {
                   style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)', padding: '30px', textAlign: 'center' }}>
                   <div className="team-photo-wrapper"
                     style={{ width: '140px', height: '140px', borderRadius: '50%', overflow: 'hidden', border: '5px solid rgba(255,255,255,0.3)', margin: '0 auto' }}>
-                    <img src="/images/elhadj.webp" alt="Elhadj BA" loading="lazy"
+                    <img src="/images/elhadj-portrait-nb.webp" alt="Elhadj BA" loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <h4 className="fw-700 text-white mt-3 mb-1">Elhadj BA</h4>

@@ -24,6 +24,38 @@ const schema = [
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Qu'est-ce qu'Up Training ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Up Training (parfois écrit « Uptraining ») est l'accompagnement de RPAM pour monter en compétences : un coach construit avec vous un programme de formation sur mesure, technique et comportemental, puis suit votre progression. Il se fait sur rendez-vous."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelle différence entre Up Training, Guidance et JobGetting ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les trois accompagnements de RPAM répondent à trois objectifs. Guidance sert à clarifier son projet professionnel. Up Training sert à monter en compétences. JobGetting sert à décrocher un poste, en ligne sur RPAM Connect."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment renforcer ses compétences professionnelles avec Up Training ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le programme suit quatre étapes : un diagnostic de vos compétences actuelles, la formation aux compétences techniques et comportementales visées, le développement du leadership et des soft skills, puis un plan de progression suivi par votre coach."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Up Training se fait-il en ligne ou en présentiel ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L'accompagnement se fait avec un coach, sur rendez-vous, en ligne ou en présentiel. Des webinaires et des ressources en ligne complètent les séances."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Qu'est-ce qu'une formation sur mesure ?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -236,8 +268,8 @@ export default function UpTraining() {
   return (
     <>
       <SEOHead
-        title="Up Training – Formations sur mesure &amp; développement de compétences | RPAM"
-        description="Formation professionnelle sur mesure avec RPAM : développement des compétences techniques et soft skills, coaching personnalisé. Montez en compétences et restez compétitif sur le marché de l'emploi."
+        title="Up Training : formation sur mesure et montée en compétences | RPAM"
+        description="Up Training, la formation sur mesure RPAM : renforcez vos compétences techniques et soft skills avec un coach, sur rendez-vous, en ligne ou en présentiel."
         canonical="https://www.rpam.fr/up-training"
         schema={schema}
       />

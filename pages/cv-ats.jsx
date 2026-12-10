@@ -4,12 +4,58 @@ import { choisirPourGuide } from '../components/guide/articles'
 import { fetchArticles } from '../lib/blog-api'
 import { ORGANIZATION_REF } from '../lib/organization'
 
+// Les questions reprennent des requêtes réellement tapées avant d'arriver sur la page
+// (Search Console) : « cv ats c'est quoi », « parsing cv », « test cv ats »…
+// Le schema FAQPage en dérive : une seule source, aucune dérive possible entre les deux.
+const FAQS = [
+  {
+    id: 'faq1',
+    q: 'Qu\'est-ce qu\'un ATS ?',
+    a: 'Un ATS (Applicant Tracking System) est un logiciel utilisé par les recruteurs pour gérer et filtrer les candidatures. Il analyse les CV automatiquement avant qu\'un humain les lise, en recherchant des mots-clés correspondant à l\'offre d\'emploi.',
+  },
+  {
+    id: 'faq2',
+    q: 'Qu\'est-ce qu\'un CV ATS ?',
+    a: 'Un CV ATS est un CV conçu pour être lu correctement par un logiciel de suivi des candidatures : texte réel (pas d\'image), structure simple, intitulés de rubriques classiques et mots-clés de l\'offre. Ce n\'est pas un format officiel, c\'est un CV que la machine comprend aussi bien que l\'humain.',
+  },
+  {
+    id: 'faq3',
+    q: 'Comment savoir si mon CV passe l\'ATS ?',
+    a: 'Utilisez un format simple (Word ou PDF texte sans colonnes), intégrez les mots-clés exacts de l\'offre, évitez les tableaux, images et polices exotiques. Adaptez votre CV à chaque offre pour maximiser votre score ATS.',
+  },
+  {
+    id: 'faq4',
+    q: 'Comment tester son CV avant de postuler ?',
+    a: 'Copiez-collez le contenu de votre CV dans un éditeur de texte brut : si l\'ordre des rubriques est mélangé ou si du texte manque, un ATS aura le même problème. Comparez ensuite les mots-clés de l\'offre avec ceux de votre CV. Vous pouvez aussi faire auditer votre CV par un conseiller RPAM lors d\'une consultation gratuite.',
+  },
+  {
+    id: 'faq5',
+    q: 'Qu\'est-ce que le parsing de CV ?',
+    a: 'Le parsing est l\'étape où l\'ATS extrait automatiquement les informations de votre CV (coordonnées, expériences, formations, compétences) pour les ranger dans des champs. Un CV en colonnes, en image ou aux intitulés originaux est mal « parsé » : l\'information est alors perdue ou mal classée.',
+  },
+  {
+    id: 'faq6',
+    q: 'PDF ou Word : quel format pour un CV ATS ?',
+    a: 'Les deux conviennent tant que le fichier contient du vrai texte. Suivez d\'abord la consigne de l\'offre si elle en donne une. Évitez les PDF exportés comme une image ou depuis un outil de design, ainsi que les polices décoratives, et gardez des titres de rubriques classiques (Expérience professionnelle, Formation, Compétences).',
+  },
+  {
+    id: 'faq7',
+    q: 'Faut-il un CV différent pour chaque offre ?',
+    a: 'Oui. Il est recommandé d\'adapter les mots-clés, le titre de poste et certaines formulations à chaque offre pour maximiser votre score ATS et attirer l\'attention du recruteur.',
+  },
+  {
+    id: 'faq8',
+    q: 'Le CV ATS remplace-t-il le CV classique ?',
+    a: 'Non. Un CV ATS-compatible doit aussi être lisible et convaincant pour le recruteur humain. L\'optimisation ATS garantit d\'abord que votre CV est lu — ensuite votre contenu doit convaincre.',
+  },
+]
+
 const schema = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "CV et ATS en 2026 – comment être sélectionné par les recruteurs | RPAM",
-    "description": "Comprendre les logiciels ATS et optimiser votre CV pour passer les filtres automatiques. Mots-clés, format, structure : le guide complet RPAM pour décrocher plus d'entretiens.",
+    "name": "CV ATS 2026 : optimiser son CV pour passer les filtres | RPAM",
+    "description": "Qu'est-ce qu'un CV ATS ? Format, mots-clés, erreurs à éviter : le guide RPAM pour optimiser votre CV, passer les logiciels de tri et être lu.",
     "url": "https://www.rpam.fr/cv-ats",
     "publisher": ORGANIZATION_REF,
     "breadcrumb": {
@@ -23,28 +69,11 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Qu'est-ce qu'un ATS ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Un ATS (Applicant Tracking System) est un logiciel utilisé par les recruteurs pour gérer et filtrer les candidatures. Il analyse les CV automatiquement avant qu'un humain les lise, en recherchant des mots-clés correspondant à l'offre d'emploi." }
-      },
-      {
-        "@type": "Question",
-        "name": "Comment savoir si mon CV passe l'ATS ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Utilisez un format simple (Word ou PDF texte sans colonnes), intégrez les mots-clés exacts de l'offre, évitez les tableaux, images et polices exotiques. Adaptez votre CV à chaque offre pour maximiser votre score ATS." }
-      },
-      {
-        "@type": "Question",
-        "name": "Faut-il un CV différent pour chaque offre ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Il est recommandé d'adapter les mots-clés, le titre de poste et certaines formulations à chaque offre pour maximiser votre score ATS et attirer l'attention du recruteur." }
-      },
-      {
-        "@type": "Question",
-        "name": "Le CV ATS remplace-t-il le CV classique ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Non. Un CV ATS-compatible doit aussi être lisible et convaincant pour le recruteur humain. L'optimisation ATS garantit d'abord que votre CV est lu — ensuite votre contenu doit convaincre." }
-      }
-    ]
+    "mainEntity": FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      "name": q,
+      "acceptedAnswer": { "@type": "Answer", "text": a },
+    })),
   }
 ]
 
@@ -76,29 +105,6 @@ const ERRORS = [
   { icon: 'fa-ban', title: 'Manque de mots-clés', text: 'Ne pas reprendre les termes exacts de l\'offre est l\'erreur la plus fréquente. L\'ATS ne déduit pas les synonymes : si l\'offre dit « gestion de projet », votre CV doit contenir ces mots précis.' },
 ]
 
-const FAQS = [
-  {
-    id: 'faq1',
-    q: 'Qu\'est-ce qu\'un ATS ?',
-    a: 'Un ATS (Applicant Tracking System) est un logiciel utilisé par les recruteurs pour gérer et filtrer les candidatures. Il analyse les CV automatiquement avant qu\'un humain les lise, en recherchant des mots-clés correspondant à l\'offre d\'emploi.',
-  },
-  {
-    id: 'faq2',
-    q: 'Comment savoir si mon CV passe l\'ATS ?',
-    a: 'Utilisez un format simple (Word ou PDF texte sans colonnes), intégrez les mots-clés exacts de l\'offre, évitez les tableaux, images et polices exotiques. Adaptez votre CV à chaque offre pour maximiser votre score ATS.',
-  },
-  {
-    id: 'faq3',
-    q: 'Faut-il un CV différent pour chaque offre ?',
-    a: 'Oui. Il est recommandé d\'adapter les mots-clés, le titre de poste et certaines formulations à chaque offre pour maximiser votre score ATS et attirer l\'attention du recruteur.',
-  },
-  {
-    id: 'faq4',
-    q: 'Le CV ATS remplace-t-il le CV classique ?',
-    a: 'Non. Un CV ATS-compatible doit aussi être lisible et convaincant pour le recruteur humain. L\'optimisation ATS garantit d\'abord que votre CV est lu — ensuite votre contenu doit convaincre.',
-  },
-]
-
 export async function getStaticProps() {
   return {
     props: { articles: choisirPourGuide(await fetchArticles(), ["cv", "ats", "candidature", "emploi", "recruteurs"]) },
@@ -110,8 +116,8 @@ export default function CvAts({ articles }) {
   return (
     <>
       <SEOHead
-        title="CV et ATS en 2026 : comment être sélectionné par les recruteurs | RPAM"
-        description="Comprendre les logiciels ATS et optimiser votre CV pour passer les filtres automatiques. Mots-clés, format, structure : le guide complet RPAM pour décrocher plus d'entretiens."
+        title="CV ATS 2026 : optimiser son CV pour passer les filtres | RPAM"
+        description="Qu'est-ce qu'un CV ATS ? Format, mots-clés, erreurs à éviter : le guide RPAM pour optimiser votre CV, passer les logiciels de tri et être lu."
         canonical="https://www.rpam.fr/cv-ats"
         schema={schema}
       />
@@ -120,7 +126,7 @@ export default function CvAts({ articles }) {
         rubrique="CV & ATS"
         icone="fas fa-file-alt"
         arc="cyan"
-        titre={"CV et ATS en 2026 : être sélectionné par les recruteurs"}
+        titre={"CV ATS en 2026 : optimiser son CV pour être sélectionné"}
         chapo={"75 % des CV ne sont jamais lus par un humain. Apprenez à optimiser votre candidature pour passer les filtres automatiques et décrocher plus d'entretiens."}
         action={"Optimiser mon CV avec RPAM"}
         service={{ href: "/job-getting", label: "Découvrir Job Getting" }}

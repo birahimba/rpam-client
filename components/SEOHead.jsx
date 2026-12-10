@@ -12,7 +12,9 @@ export default function SEOHead({
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="robots" content="index, follow" />
+      {/* Aucune limite d'extrait ni de vignette : les réponses générées (Google AI Overviews,
+          ChatGPT, Perplexity) citent le texte et l'image de la page, au lieu de l'écarter. */}
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       <link rel="canonical" href={canonical} />
 
       {/* Open Graph */}

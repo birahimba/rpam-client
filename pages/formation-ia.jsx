@@ -4,6 +4,35 @@ import { choisirPourGuide } from '../components/guide/articles'
 import { fetchArticles } from '../lib/blog-api'
 import { ORGANIZATION_REF } from '../lib/organization'
 
+// Les questions affichées sont celles déclarées aux moteurs de recherche : le schema FAQPage en dérive.
+// Seuls figurent des chiffres attribués à leur source. Retirés faute de source ou parce qu'inexacts :
+//  - « 40 % des emplois transformés par l'IA d'ici 2030 » : le FMI (janvier 2024) parle de ~40 % des emplois « exposés » à l'IA, sans échéance
+//  - « 85 % des entreprises utilisent déjà l'IA » : en France, l'Insee mesure 18 % des entreprises de 10 salariés ou plus en 2025 (UE : 20 %)
+//  - « 2× plus productif », « deux fois plus vite », « 3 semaines pour maîtriser les bases » : aucune étude trouvée
+//  - Copy.ai (devenu une plateforme de prospection commerciale) et DALL·E (retiré de ChatGPT et de l'API en 2026)
+const FAQS = [
+  {
+    id: 'faq1',
+    q: 'Faut-il savoir coder pour utiliser l\'IA au travail ?',
+    a: 'Non. De nombreux outils d\'IA, grand public comme professionnels, s\'utilisent en langage naturel, sans écrire de code. Le prompt engineering, l\'utilisation d\'assistants conversationnels et les outils d\'IA intégrés à vos logiciels courants ne nécessitent pas de programmation.',
+  },
+  {
+    id: 'faq2',
+    q: 'Combien de temps faut-il pour se former à l\'IA ?',
+    a: 'Cela dépend de votre point de départ et de vos objectifs. Les usages de base (rédaction assistée, synthèse de documents, recherche d\'idées) peuvent s\'acquérir en quelques séances de pratique ; un usage professionnel fiable, qui inclut la vérification des résultats et le respect de la confidentialité des données, demande davantage de temps. RPAM propose des formations adaptées à votre niveau et votre secteur.',
+  },
+  {
+    id: 'faq3',
+    q: 'L\'IA va-t-elle remplacer mon métier ?',
+    a: 'Selon le FMI (janvier 2024), près de 40 % des emplois dans le monde sont exposés à l\'IA, et environ 60 % dans les économies avancées. Être exposé ne veut pas dire disparaître : pour environ la moitié de ces emplois, l\'IA peut surtout servir d\'outil de productivité, tandis que pour l\'autre moitié elle peut réduire la demande de travail. Apprendre à travailler avec ces outils est un moyen de s\'y préparer.',
+  },
+  {
+    id: 'faq4',
+    q: 'Quels secteurs sont les plus concernés par l\'IA ?',
+    a: 'Le FMI observe que l\'IA concerne aussi les emplois qualifiés, notamment dans les économies avancées. Le marketing, les RH, la formation, la communication, le commerce et la gestion figurent parmi les métiers qui peuvent déjà s\'appuyer sur ces outils. En France, 18 % des entreprises de 10 salariés ou plus déclaraient utiliser au moins une technologie d\'IA en 2025 (Insee), soit trois fois plus qu\'en 2023.',
+  },
+]
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -23,42 +52,25 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Faut-il savoir coder pour utiliser l'IA au travail ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Non. La majorité des outils IA professionnels sont accessibles sans compétences techniques. Le prompt engineering, l'utilisation d'assistants conversationnels et les outils IA sectoriels ne nécessitent pas de programmation." }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien de temps faut-il pour se former à l'IA ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Quelques semaines de pratique régulière suffisent pour maîtriser les usages essentiels : rédaction assistée, analyse de documents, automatisation simple. RPAM propose des formations adaptées à votre niveau et votre secteur." }
-      },
-      {
-        "@type": "Question",
-        "name": "L'IA va-t-elle remplacer mon métier ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "L'IA transforme les métiers plutôt qu'elle ne les remplace entièrement. Les professionnels qui maîtrisent ces outils ont un avantage concurrentiel. Mieux vaut apprendre à travailler avec l'IA qu'attendre que l'adaptation soit forcée." }
-      },
-      {
-        "@type": "Question",
-        "name": "Quels secteurs sont les plus concernés par l'IA ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Le marketing, les RH, la formation, la communication, le commerce, la gestion et bien d'autres secteurs utilisent déjà des outils IA au quotidien. Quasi tous les métiers sont impactés à des degrés divers." }
-      }
-    ]
+    "mainEntity": FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      "name": q,
+      "acceptedAnswer": { "@type": "Answer", "text": a },
+    })),
   }
 ]
 
 const KPIS = [
-  { value: '40%', label: 'des emplois transformés par l\'IA d\'ici 2030' },
-  { value: '3 sem.', label: 'pour maîtriser les bases' },
-  { value: '85%', label: 'des entreprises utilisent déjà l\'IA' },
-  { value: '2× plus', label: 'productif avec les bons outils IA' },
+  { value: '40 %', label: 'des emplois dans le monde sont exposés à l\'IA (FMI, 2024)' },
+  { value: '18 %', label: 'des entreprises françaises de 10 salariés ou plus utilisent l\'IA (Insee, 2025)' },
+  { value: '−40 %', label: 'de temps sur des tâches d\'écriture, en test contrôlé (MIT, Science, 2023)' },
+  { value: '3', label: 'compétences clés : prompts, outils, esprit critique' },
 ]
 
 const CONTENT_BLOCKS = [
-  { icon: 'fa-rocket', title: 'Productivité', text: 'Les outils IA automatisent les tâches répétitives et amplifient votre capacité de production. Rédigez, analysez et organisez deux fois plus vite.' },
-  { icon: 'fa-trophy', title: 'Avantage concurrentiel', text: 'Les professionnels qui maîtrisent l\'IA se démarquent sur le marché du travail et apportent une valeur ajoutée immédiatement perceptible par leurs employeurs et clients.' },
-  { icon: 'fa-chart-line', title: 'Adaptation au marché', text: 'Le marché du travail évolue vite. Se former à l\'IA aujourd\'hui, c\'est anticiper les exigences de demain et rester employable dans tous les secteurs.' },
+  { icon: 'fa-rocket', title: 'Productivité', text: 'Les outils IA peuvent automatiser des tâches répétitives et accélérer la production : rédaction, synthèse, organisation. En test contrôlé, des professionnels ont écrit plus vite avec ChatGPT ; les auteurs rappellent qu\'il faut compter le temps de vérification.' },
+  { icon: 'fa-trophy', title: 'Avantage concurrentiel', text: 'Les professionnels qui maîtrisent l\'IA peuvent se démarquer sur le marché du travail et apporter une valeur ajoutée visible pour leurs employeurs et clients.' },
+  { icon: 'fa-chart-line', title: 'Adaptation au marché', text: 'Le marché du travail évolue vite. Se former à l\'IA aujourd\'hui, c\'est anticiper les exigences de demain et renforcer votre employabilité.' },
   { icon: 'fa-lightbulb', title: 'Créer de la valeur', text: 'L\'IA ne remplace pas la créativité humaine : elle l\'amplifie. Apprenez à combiner votre expertise métier avec les capacités des outils pour créer plus de valeur.' },
 ]
 
@@ -70,32 +82,9 @@ const STEPS = [
 
 const TOOLS = [
   { icon: 'fa-comments', label: 'Assistants conversationnels', desc: 'ChatGPT, Claude, Gemini : posez des questions, rédigez des documents, analysez des textes et obtenez de l\'aide en langage naturel.', color: '#005153' },
-  { icon: 'fa-pen-to-square', label: 'Outils de rédaction', desc: 'Jasper, Copy.ai, Notion AI : générez des contenus marketing, des emails professionnels et des rapports en quelques secondes.', color: '#ecab23' },
-  { icon: 'fa-table', label: 'Analyse de données', desc: 'Excel IA, Google Sheets IA, Julius : interprétez vos données, générez des graphiques et des synthèses sans maîtriser les formules complexes.', color: '#005153' },
-  { icon: 'fa-image', label: 'Création visuelle', desc: 'Midjourney, DALL·E, Adobe Firefly : générez des visuels professionnels pour vos présentations, réseaux sociaux et communications.', color: '#ecab23' },
-]
-
-const FAQS = [
-  {
-    id: 'faq1',
-    q: 'Faut-il savoir coder pour utiliser l\'IA au travail ?',
-    a: 'Non. La majorité des outils IA professionnels sont accessibles sans compétences techniques. Le prompt engineering, l\'utilisation d\'assistants conversationnels et les outils IA sectoriels ne nécessitent pas de programmation.',
-  },
-  {
-    id: 'faq2',
-    q: 'Combien de temps faut-il pour se former à l\'IA ?',
-    a: 'Quelques semaines de pratique régulière suffisent pour maîtriser les usages essentiels : rédaction assistée, analyse de documents, automatisation simple. RPAM propose des formations adaptées à votre niveau et votre secteur.',
-  },
-  {
-    id: 'faq3',
-    q: 'L\'IA va-t-elle remplacer mon métier ?',
-    a: 'L\'IA transforme les métiers plutôt qu\'elle ne les remplace entièrement. Les professionnels qui maîtrisent ces outils ont un avantage concurrentiel. Mieux vaut apprendre à travailler avec l\'IA qu\'attendre que l\'adaptation soit forcée.',
-  },
-  {
-    id: 'faq4',
-    q: 'Quels secteurs sont les plus concernés par l\'IA ?',
-    a: 'Le marketing, les RH, la formation, la communication, le commerce, la gestion et bien d\'autres secteurs utilisent déjà des outils IA au quotidien. Quasi tous les métiers sont impactés à des degrés divers.',
-  },
+  { icon: 'fa-pen-to-square', label: 'Outils de rédaction', desc: 'Jasper, Notion AI ou les assistants intégrés à vos traitements de texte : produisez des premiers jets de contenus marketing, d\'emails professionnels et de rapports, à relire et corriger.', color: '#ecab23' },
+  { icon: 'fa-table', label: 'Analyse de données', desc: 'Copilot dans Excel, Gemini dans Google Sheets, Julius : interprétez vos données, générez des graphiques et des synthèses sans maîtriser les formules complexes.', color: '#005153' },
+  { icon: 'fa-image', label: 'Création visuelle', desc: 'Midjourney, Adobe Firefly ou la génération d\'images intégrée à ChatGPT : créez des visuels pour vos présentations, réseaux sociaux et communications.', color: '#ecab23' },
 ]
 
 export async function getStaticProps() {
@@ -127,7 +116,7 @@ export default function FormationIa({ articles }) {
         comprendre={{
           surtitre: "Enjeux",
           titre: "Pourquoi se former à l'IA ?",
-          texte: "L'intelligence artificielle transforme tous les secteurs. Se former aujourd'hui n'est plus un luxe — c'est un avantage concurrentiel décisif pour votre carrière.",
+          texte: "L'intelligence artificielle touche un nombre croissant de métiers. Se former, c'est se donner les moyens d'en tirer parti plutôt que de la subir.",
           blocs: CONTENT_BLOCKS,
         }}
         etapes={{
@@ -139,7 +128,7 @@ export default function FormationIa({ articles }) {
         points={{
           surtitre: "Outils 2026",
           titre: "Quels outils IA maîtriser en priorité ?",
-          texte: "Quatre catégories d'outils IA couvrent l'essentiel des besoins professionnels, quel que soit votre secteur.",
+          texte: "Quatre catégories d'outils couvrent une grande part des usages professionnels. L'offre évolue vite : vérifiez les conditions d'utilisation et ce que l'outil fait de vos données avant d'y saisir des informations professionnelles ou personnelles.",
           liste: TOOLS.map((t) => ({ icon: t.icon, titre: t.label, texte: t.desc })),
         }}
         articles={articles}

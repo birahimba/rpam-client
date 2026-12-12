@@ -32,6 +32,16 @@ const nextConfig = {
       { source: '/services', destination: '/#accompagnements', permanent: true },
       // La page « Actualités » a été retirée : ses visiteurs arrivent sur le blog.
       { source: '/news', destination: '/blogs', permanent: true },
+      // Anciennes URLs du site statique, encore indexées (Search Console) : /blog-post?slug=…
+      // (avec ou sans .html) devenait une 404. Le slug est conservé quand il est fourni.
+      {
+        source: '/blog-post(.html)?',
+        has: [{ type: 'query', key: 'slug', value: '(?<slug>[a-z0-9-]+)' }],
+        destination: '/blog/:slug',
+        permanent: true,
+      },
+      { source: '/blog-post(.html)?', destination: '/blogs', permanent: true },
+      { source: '/article', destination: '/blogs', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/:path*.html', destination: '/:path*', permanent: true },
     ]

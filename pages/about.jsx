@@ -142,7 +142,7 @@ export default function About() {
                       </div>
                     </div>
                     <div style={{ overflowWrap: 'break-word', minWidth: '0' }}>
-                      <h6 className="fw-700 text-dark mb-1">Expertise reconnue</h6>
+                      <h6 className="fw-700 text-dark mb-1">Expertise professionnelle</h6>
                       <p className="fs-14 text-medium-gray mb-0">Une équipe de professionnels</p>
                     </div>
                   </div>

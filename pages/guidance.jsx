@@ -175,7 +175,7 @@ const ETAPES = [
     "points": [
       "Coaching individuel pour structurer votre projet et renforcer votre confiance.",
       "Techniques de networking et conseils pour élargir vos opportunités.",
-      "Ajustements et accompagnement sur la durée pour assurer votre succès."
+      "Ajustements et accompagnement sur la durée pour soutenir votre projet."
     ]
   }
 ]

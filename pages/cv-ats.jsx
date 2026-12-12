@@ -148,7 +148,7 @@ export default function CvAts({ articles }) {
         etapes={{
           surtitre: "Méthode",
           titre: "Les 5 règles d'un CV ATS-compatible",
-          texte: "Suivez ces règles pour maximiser votre score et garantir que votre candidature atteigne un recruteur humain.",
+          texte: "Suivez ces règles pour que votre CV soit lu correctement par les logiciels de tri, puis par un recruteur.",
           liste: STEPS,
         }}
         points={{

@@ -67,7 +67,7 @@ const schema = [
         "name": "Quels sont les soft skills les plus importants en entreprise ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Les soft skills les plus valorisés sur le marché de l'emploi incluent : la communication, la gestion du stress, le leadership, l'adaptabilité, le travail en équipe et la résolution de problèmes. RPAM vous aide à identifier et développer ces compétences comportementales clés."
+          "text": "Parmi les soft skills que les employeurs recherchent le plus souvent figurent : la communication, la gestion du stress, le leadership, l'adaptabilité, le travail en équipe et la résolution de problèmes. RPAM vous aide à identifier et développer ces compétences comportementales clés."
         }
       },
       {
@@ -75,7 +75,7 @@ const schema = [
         "name": "Comment fonctionne le coaching personnalisé Up Training ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Le coaching Up Training démarre par une analyse de vos compétences actuelles et de vos objectifs professionnels. RPAM construit ensuite un programme de formation individualisé combinant apports théoriques, exercices pratiques et suivi régulier pour garantir votre progression."
+          "text": "Le coaching Up Training démarre par une analyse de vos compétences actuelles et de vos objectifs professionnels. RPAM construit ensuite un programme de formation individualisé combinant apports théoriques, exercices pratiques et suivi régulier pour mesurer votre progression."
         }
       }
     ]
@@ -198,7 +198,7 @@ const ETAPES = [
 ]
 
 const RESULTATS = [
-  "Une montée en compétences rapide et efficace.",
+  "Une montée en compétences structurée, avec un suivi de votre progression.",
   "Une meilleure employabilité et des opportunités de carrière élargies.",
   "Une capacité renforcée à s'adapter aux évolutions du marché.",
   "Un développement personnel et professionnel durable.",
@@ -248,7 +248,7 @@ const RESSOURCES = {
       "icone": "fas fa-graduation-cap",
       "etiquette": "Compétences & CPF",
       "titre": "Reconversion professionnelle : formations et stratégies 2026",
-      "texte": "CPF, formations qualifiantes, secteurs porteurs : toutes les ressources pour financer et réussir votre montée en compétences.",
+      "texte": "CPF, formations qualifiantes, secteurs porteurs : les ressources pour comprendre les financements possibles et réussir votre montée en compétences.",
       "action": "Lire l'article"
     }
   ],

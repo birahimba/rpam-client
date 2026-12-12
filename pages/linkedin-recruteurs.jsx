@@ -4,6 +4,30 @@ import { choisirPourGuide } from '../components/guide/articles'
 import { fetchArticles } from '../lib/blog-api'
 import { ORGANIZATION_REF } from '../lib/organization'
 
+// Les questions affichées sont celles déclarées aux moteurs de recherche : le schema FAQPage en dérive.
+const FAQS = [
+  {
+    id: 'faq1',
+    q: 'Comment être contacté par les recruteurs sur LinkedIn ?',
+    a: 'Optimisez votre titre professionnel avec des mots-clés métier, complétez toutes les sections de votre profil, publiez régulièrement et activez la mention \'Open to Work\' si vous êtes en recherche active.',
+  },
+  {
+    id: 'faq2',
+    q: 'Quelle est la fréquence idéale de publication sur LinkedIn ?',
+    a: 'Il n\'existe pas de fréquence idéale universelle. La plupart des guides spécialisés recommandent 2 à 5 publications par semaine, mais les résultats varient selon votre audience. Ce qui compte, c\'est une cadence que vous pouvez tenir : un post régulier vaut mieux que dix posts en une semaine puis le silence.',
+  },
+  {
+    id: 'faq3',
+    q: 'LinkedIn Premium est-il indispensable ?',
+    a: 'Non. Un profil gratuit bien optimisé reste très efficace pour être contacté par les recruteurs. LinkedIn Premium offre des avantages supplémentaires (qui a vu votre profil, InMail...) mais n\'est pas indispensable pour commencer.',
+  },
+  {
+    id: 'faq4',
+    q: 'Combien de connexions faut-il sur LinkedIn ?',
+    a: 'Il n\'y a pas de nombre magique. LinkedIn affiche « 500+ » au-delà de 500 connexions, sans annoncer que ce seuil améliore votre classement dans les recherches. Privilégiez la qualité à la quantité : des connexions pertinentes (recruteurs, pairs, clients potentiels) ont plus de valeur qu\'un grand nombre de connexions sans lien avec votre domaine.',
+  },
+]
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -23,39 +47,28 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Comment être contacté par les recruteurs sur LinkedIn ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Optimisez votre titre professionnel avec des mots-clés métier, complétez toutes les sections de votre profil, publiez régulièrement et activez la mention 'Open to Work' si vous êtes en recherche active." }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelle est la fréquence idéale de publication sur LinkedIn ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "1 à 3 publications par semaine est optimal pour rester visible sans surcharger votre réseau. La régularité prime sur la fréquence : un post hebdomadaire régulier vaut mieux que 10 posts en une semaine puis le silence." }
-      },
-      {
-        "@type": "Question",
-        "name": "LinkedIn Premium est-il indispensable ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Non. Un profil gratuit bien optimisé reste très efficace pour être contacté par les recruteurs. LinkedIn Premium offre des avantages supplémentaires (qui a vu votre profil, InMail...) mais n'est pas indispensable pour commencer." }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien de connexions faut-il sur LinkedIn ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Visez 500+ connexions dans votre secteur pour améliorer votre visibilité. Privilégiez la qualité à la quantité : des connexions pertinentes (recruteurs, pairs, clients potentiels) ont plus de valeur qu'un grand nombre de connexions sans lien avec votre domaine." }
-      }
-    ]
+    "mainEntity": FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      "name": q,
+      "acceptedAnswer": { "@type": "Answer", "text": a },
+    })),
   }
 ]
 
-// Retiré : « 3× plus de vues avec profil complet ». Aucune source ne l'établit : les chiffres
-// que LinkedIn publie portent sur la photo de profil (jusqu'à 2× plus de vues selon son centre
-// d'aide), pas sur un profil complet, et ils n'ont pas pu être relus à la source.
+// Seuls figurent des éléments que la page établit ou qui sont recommandés par la plupart des guides.
+// Retirés faute de source :
+//  - « 3× plus de vues avec profil complet » : les chiffres que LinkedIn publie portent sur la photo
+//    de profil, pas sur un profil complet ;
+//  - « 87 % des recruteurs utilisent LinkedIn » : enquête américaine de Jobvite (2011 ou 2015 selon
+//    les sources), sans équivalent français trouvé ;
+//  - « 500+ connexions recommandées » : « 500+ » est un seuil d'affichage de LinkedIn, qui n'annonce
+//    aucun gain de classement ;
+//  - « 1/sem. fréquence idéale » : contredit par la FAQ de la page et par les guides, qui disent 2 à 5.
 const KPIS = [
-  { value: '87%', label: 'des recruteurs utilisent LinkedIn' },
-  { value: '500+', label: 'connexions recommandées' },
   { value: '5', label: 'éléments clés d\'un profil optimisé' },
-  { value: '1/sem.', label: 'fréquence idéale de publication' },
+  { value: '4', label: 'leviers pour gagner en visibilité' },
+  { value: '2 à 5', label: 'publications par semaine : la fourchette la plus souvent recommandée' },
+  { value: 'Gratuit', label: 'un profil gratuit bien optimisé suffit pour commencer' },
 ]
 
 const CONTENT_BLOCKS = [
@@ -74,33 +87,10 @@ const STEPS = [
 ]
 
 const VISIBILITY_TIPS = [
-  { icon: 'fa-pen-to-square', label: 'Publier régulièrement', desc: 'Partagez votre expertise, vos réflexions et vos actualités sectorielles. Une publication par semaine suffit pour rester visible dans le fil des recruteurs.', color: '#005153' },
+  { icon: 'fa-pen-to-square', label: 'Publier régulièrement', desc: 'Partagez votre expertise, vos réflexions et vos actualités sectorielles. Mieux vaut une cadence tenable (la plupart des guides recommandent 2 à 5 publications par semaine) qu\'un pic suivi d\'un silence.', color: '#005153' },
   { icon: 'fa-comment', label: 'Commenter intelligemment', desc: 'Commentez les publications de recruteurs, de leaders d\'opinion et de collègues. Des commentaires pertinents exposent votre profil à de nouveaux réseaux.', color: '#ecab23' },
   { icon: 'fa-user-plus', label: 'Développer son réseau', desc: 'Connectez-vous chaque semaine avec des recruteurs, des pairs et des clients potentiels dans votre secteur. Un message personnalisé augmente le taux d\'acceptation.', color: '#005153' },
   { icon: 'fa-thumbs-up', label: 'Interagir avec les recruteurs', desc: 'Likez et commentez les publications des recruteurs que vous ciblez. Vous restez dans leur radar et créez une relation avant même d\'envoyer une candidature.', color: '#ecab23' },
-]
-
-const FAQS = [
-  {
-    id: 'faq1',
-    q: 'Comment être contacté par les recruteurs sur LinkedIn ?',
-    a: 'Optimisez votre titre professionnel avec des mots-clés métier, complétez toutes les sections de votre profil, publiez régulièrement et activez la mention \'Open to Work\' si vous êtes en recherche active.',
-  },
-  {
-    id: 'faq2',
-    q: 'Quelle est la fréquence idéale de publication sur LinkedIn ?',
-    a: '1 à 3 publications par semaine est optimal pour rester visible sans surcharger votre réseau. La régularité prime sur la fréquence : un post hebdomadaire régulier vaut mieux que 10 posts en une semaine puis le silence.',
-  },
-  {
-    id: 'faq3',
-    q: 'LinkedIn Premium est-il indispensable ?',
-    a: 'Non. Un profil gratuit bien optimisé reste très efficace pour être contacté par les recruteurs. LinkedIn Premium offre des avantages supplémentaires (qui a vu votre profil, InMail...) mais n\'est pas indispensable pour commencer.',
-  },
-  {
-    id: 'faq4',
-    q: 'Combien de connexions faut-il sur LinkedIn ?',
-    a: 'Visez 500+ connexions dans votre secteur pour améliorer votre visibilité. Privilégiez la qualité à la quantité : des connexions pertinentes (recruteurs, pairs, clients potentiels) ont plus de valeur qu\'un grand nombre de connexions sans lien avec votre domaine.',
-  },
 ]
 
 export async function getStaticProps() {
@@ -125,7 +115,7 @@ export default function LinkedinRecruteurs({ articles }) {
         icone="fab fa-linkedin"
         arc="ambre"
         titre={"Être contacté par les recruteurs sur LinkedIn en 2026"}
-        chapo={"87 % des recruteurs utilisent LinkedIn pour trouver leurs candidats. Optimisez votre profil, développez votre visibilité et laissez les opportunités venir à vous."}
+        chapo={"LinkedIn est l'un des outils que les recruteurs utilisent pour trouver des candidats. Optimisez votre profil, développez votre visibilité et laissez les opportunités venir à vous."}
         action={"Optimiser mon LinkedIn avec RPAM"}
         service={{ href: "/job-getting", label: "Découvrir Job Getting" }}
         chiffres={KPIS}

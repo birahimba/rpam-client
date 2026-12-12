@@ -48,10 +48,13 @@ const schema = [
   }
 ]
 
+// Retiré : « 3× plus de vues avec profil complet ». Aucune source ne l'établit : les chiffres
+// que LinkedIn publie portent sur la photo de profil (jusqu'à 2× plus de vues selon son centre
+// d'aide), pas sur un profil complet, et ils n'ont pas pu être relus à la source.
 const KPIS = [
   { value: '87%', label: 'des recruteurs utilisent LinkedIn' },
   { value: '500+', label: 'connexions recommandées' },
-  { value: '3×', label: 'plus de vues avec profil complet' },
+  { value: '5', label: 'éléments clés d\'un profil optimisé' },
   { value: '1/sem.', label: 'fréquence idéale de publication' },
 ]
 
@@ -135,7 +138,7 @@ export default function LinkedinRecruteurs({ articles }) {
         etapes={{
           surtitre: "Méthode",
           titre: "Les 5 éléments clés d'un profil optimisé",
-          texte: "Un profil LinkedIn complet et optimisé génère trois fois plus de vues et de contacts de la part des recruteurs.",
+          texte: "Un profil complet et optimisé se trouve plus facilement dans les recherches des recruteurs. Voici les cinq éléments à soigner en priorité.",
           liste: STEPS,
         }}
         points={{

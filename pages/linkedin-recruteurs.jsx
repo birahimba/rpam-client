@@ -83,7 +83,9 @@ const STEPS = [
   { num: '2', title: 'Titre avec mots-clés', desc: 'Le titre de votre profil apparaît dans les résultats de recherche. Intégrez votre intitulé de poste exact, vos compétences clés et votre secteur pour être trouvé par les bons recruteurs.' },
   { num: '3', title: 'Résumé impactant (qui / valeur / objectif)', desc: 'La section "À propos" est votre pitch professionnel. Décrivez qui vous êtes, la valeur que vous apportez et vos objectifs professionnels en 3 à 5 phrases percutantes.' },
   { num: '4', title: 'Expériences détaillées avec résultats', desc: 'Ne listez pas vos responsabilités — décrivez vos réalisations avec des chiffres. "Augmenté le CA de 20%" est plus convaincant que "responsable du développement commercial".' },
-  { num: '5', title: 'Compétences sélectionnées', desc: 'Choisissez jusqu\'à 5 compétences principales correspondant aux mots-clés recherchés dans votre secteur. Les compétences validées par vos pairs renforcent votre crédibilité.' },
+  // Étape 5 : aucun nombre de compétences. La plupart des sources parlent de 3 compétences mises en avant,
+  // une seule de 10, et la limite totale (50 ou 100) varie ; les pages d'aide de LinkedIn n'ont pas pu être lues.
+  { num: '5', title: 'Compétences sélectionnées', desc: 'Mettez en avant les compétences principales que LinkedIn affiche en tête de la section : choisissez des termes recherchés dans votre secteur, puis complétez la liste avec des compétences que vous maîtrisez réellement. Les compétences validées par vos pairs renforcent votre crédibilité.' },
 ]
 
 const VISIBILITY_TIPS = [

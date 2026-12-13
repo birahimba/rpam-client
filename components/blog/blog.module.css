@@ -73,6 +73,8 @@ a:hover .lire svg { translate: 5px 0; }
 .lettreForm { flex: 1 1 340px; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
 .cadre .lettreForm input { flex: 1 1 220px; min-width: 0; height: 54px; margin: 0; padding: 0 22px; border-radius: 999px; border: 1px solid #e6d6a8; background: #ffffff; font-size: 16px; color: var(--encre); }
 .lettreForm button { height: 54px; padding: 0 26px; border: none; border-radius: 999px; background: var(--encre); color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.cadre .lettreInfo { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.55; color: #4c4122; }
+.cadre .lettreInfo a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .cadre .lettreStatut { flex-basis: 100%; font-size: 14px; color: var(--encre); }
 .cadre .lettreStatut:empty { display: none; }
 

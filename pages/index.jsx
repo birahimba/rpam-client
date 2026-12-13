@@ -17,9 +17,6 @@ import { EQUIPE } from '../lib/equipe'
 import { ACCOMPAGNEMENTS, INSCRIPTION } from '../lib/accompagnements'
 import { ORGANIZATION_REF, WEBSITE_ID } from '../lib/organization'
 
-// Chiffres repris de connect.rpam.fr ; à mettre à jour ici s'ils évoluent.
-const PREUVES = { personnes: '+50', note: '4,9/5' }
-
 const PUBLICS = [
   'Les étudiants en fin de cursus',
   'Les personnes en reconversion',
@@ -155,7 +152,7 @@ function Hero() {
                 ))}
               </span>
               <span>
-                <strong>{PREUVES.personnes} personnes</strong> accompagnées · <strong>{PREUVES.note}</strong> de satisfaction
+                Fondé par <strong>deux consultants</strong> en entreprise
               </span>
             </div>
           </div>

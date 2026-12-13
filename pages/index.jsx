@@ -516,7 +516,7 @@ export default function Home({ articles }) {
   return (
     <div ref={racine} className={`${POLICES} ${styles.racine}`}>
       <SEOHead
-        title="RPAM – Coaching professionnel, bilan de compétences et orientation | France"
+        title="RPAM – Coaching professionnel, bilan de compétences | France"
         description="RPAM : coaching professionnel en France. Bilan de compétences, montée en compétences et recherche d’emploi, avec un coach sur rendez-vous ou en ligne sur RPAM Connect."
         canonical="https://www.rpam.fr"
         schema={schema}

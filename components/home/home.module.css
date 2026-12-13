@@ -408,6 +408,9 @@
 .racine .newsletterForm input { flex: 1; min-width: 0; height: 48px; margin: 0; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: #ffffff; font-size: 15px; }
 .racine .newsletterForm input::placeholder { color: rgba(255, 255, 255, 0.6); }
 .newsletterForm button { height: 48px; padding: 0 22px; border: none; border-radius: 999px; background: #ffffff; color: var(--encre); font-weight: 600; font-size: 15px; cursor: pointer; }
+.racine .newsletterInfo { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.55; color: rgba(255, 255, 255, 0.72); }
+.racine .newsletterInfo a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.racine .newsletterInfo a:hover { color: #ffffff; }
 .racine .newsletterStatut { flex-basis: 100%; color: #ffffff; }
 .racine .newsletterStatut:empty { display: none; }
 .piedBas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; }

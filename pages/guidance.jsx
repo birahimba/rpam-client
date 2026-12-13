@@ -24,10 +24,34 @@ const schema = [
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Qu'est-ce que la guidance professionnelle ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La guidance professionnelle est un accompagnement qui aide une personne à faire le point sur ses compétences, ses envies et le marché du travail pour choisir ou faire évoluer son métier. Chez RPAM, Guidance est cet accompagnement : un coach vous suit, sur rendez-vous, jusqu'à un projet clair et un plan d'action."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment se faire accompagner dans son orientation professionnelle ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le plus simple est de commencer par un échange avec un coach : vous exposez votre situation, il vous aide à identifier vos compétences, vos valeurs et des pistes réalistes, puis à construire un plan d'action. Chez RPAM, vous pouvez réserver un appel ; la première consultation est gratuite."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Qu'est-ce qu'un bilan de compétences ?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Un bilan de compétences est un accompagnement professionnel qui permet d'analyser vos compétences, aptitudes et motivations pour définir un projet professionnel ou de formation adapté à votre profil. RPAM vous guide à travers ce processus pour clarifier vos objectifs de carrière."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelle différence entre orientation professionnelle et bilan de compétences ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L'orientation professionnelle est la démarche d'ensemble pour choisir ou faire évoluer son métier : explorer des pistes, vérifier qu'elles sont réalistes, se fixer un plan. Le bilan de compétences en est un outil, centré sur l'analyse de vos compétences, de vos aptitudes et de vos motivations. Guidance réunit les deux."
         }
       },
       {
@@ -151,7 +175,7 @@ const ETAPES = [
     "points": [
       "Coaching individuel pour structurer votre projet et renforcer votre confiance.",
       "Techniques de networking et conseils pour élargir vos opportunités.",
-      "Ajustements et accompagnement sur la durée pour assurer votre succès."
+      "Ajustements et accompagnement sur la durée pour soutenir votre projet."
     ]
   }
 ]
@@ -227,15 +251,15 @@ export default function Guidance() {
   return (
     <>
       <SEOHead
-        title="Guidance – Bilan de compétences &amp; orientation professionnelle | RPAM"
-        description="Bilan de compétences et orientation professionnelle avec RPAM. Définissez votre projet de reconversion, clarifiez vos objectifs et construisez un plan d'action concret pour booster votre carrière."
+        title="Guidance professionnelle : accompagnement à l'orientation | RPAM"
+        description="Guidance, l'accompagnement RPAM à l'orientation professionnelle : faites le point avec un coach et repartez avec un projet clair. Consultation gratuite."
         canonical="https://www.rpam.fr/guidance"
         schema={schema}
       />
       <PageAccompagnement
         nom="Guidance"
         format="Avec un coach · sur rendez-vous"
-        titre={"Guidance : bilan de compétences et orientation professionnelle"}
+        titre={"Guidance : accompagnement à l'orientation et bilan de compétences"}
         accroche={"Faites le point sur vos compétences et vos envies avec un coach, et repartez avec un projet clair et un plan d'action."}
         principale={{"href": "/booking", "label": "Réserver un appel"}}
         secondaire={{"href": "#deroulement", "label": "Voir comment ça se passe"}}

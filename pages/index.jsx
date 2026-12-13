@@ -17,9 +17,6 @@ import { EQUIPE } from '../lib/equipe'
 import { ACCOMPAGNEMENTS, INSCRIPTION } from '../lib/accompagnements'
 import { ORGANIZATION_REF, WEBSITE_ID } from '../lib/organization'
 
-// Chiffres repris de connect.rpam.fr ; à mettre à jour ici s'ils évoluent.
-const PREUVES = { personnes: '+50', note: '4,9/5' }
-
 const PUBLICS = [
   'Les étudiants en fin de cursus',
   'Les personnes en reconversion',
@@ -65,6 +62,8 @@ const QUESTIONS = [
         Faites le diagnostic gratuit sur RPAM Connect, ou <Link href="/booking">réservez un appel</Link> : nous vous orientons vers l’accompagnement adapté.
       </>
     ),
+    // Version sans balise de la réponse, pour le schema FAQPage.
+    texte: 'Faites le diagnostic gratuit sur RPAM Connect, ou réservez un appel : nous vous orientons vers l’accompagnement adapté.',
   },
   {
     question: 'Le diagnostic est-il vraiment gratuit ?',
@@ -74,15 +73,28 @@ const QUESTIONS = [
 
 // L'entité Organization est déclarée pour tout le site dans pages/_app.js ;
 // l'accueil se contente de la désigner comme l'entité principale de la page.
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://www.rpam.fr/#webpage",
-  "url": "https://www.rpam.fr/",
-  "isPartOf": { "@id": WEBSITE_ID },
-  "about": ORGANIZATION_REF,
-  "mainEntity": ORGANIZATION_REF,
-}
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.rpam.fr/#webpage",
+    "url": "https://www.rpam.fr/",
+    "isPartOf": { "@id": WEBSITE_ID },
+    "about": ORGANIZATION_REF,
+    "mainEntity": ORGANIZATION_REF,
+  },
+  // Les questions affichées plus bas, reprises telles quelles : un assistant d'IA qui
+  // cherche « quelle différence entre RPAM et RPAM Connect » y trouve la réponse de la marque.
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": QUESTIONS.map((q) => ({
+      "@type": "Question",
+      "name": q.question,
+      "acceptedAnswer": { "@type": "Answer", "text": q.texte ?? q.reponse },
+    })),
+  },
+]
 
 /** Attributs d'un élément qui apparaît au défilement, avec un décalage en ms. */
 function apparition(delai = 0) {
@@ -140,7 +152,7 @@ function Hero() {
                 ))}
               </span>
               <span>
-                <strong>{PREUVES.personnes} personnes</strong> accompagnées · <strong>{PREUVES.note}</strong> de satisfaction
+                Fondé par <strong>deux consultants</strong> en entreprise
               </span>
             </div>
           </div>

@@ -4,7 +4,9 @@ import SEOHead from '../components/SEOHead'
 import { SITE_URL } from '../lib/site'
 
 // Mentions obligatoires pour un site professionnel (loi n° 2004-575 du 21 juin 2004
-// pour la confiance dans l'économie numérique, art. 6-III). Structure reprise de la
+// pour la confiance dans l'économie numérique, LCEN). Depuis la loi n° 2024-449 du
+// 21 mai 2024, l'identification de l'éditeur relève de l'article 1-1 de la LCEN (elle
+// figurait avant à l'article 6-III) ; à vérifier sur Légifrance. Structure reprise de la
 // page équivalente de RPAM Connect (connect.rpam.fr/mentions-legales), adaptée au site
 // vitrine.
 //
@@ -30,12 +32,15 @@ const MEDIATEUR = null // nom du médiateur auquel RPAM a adhéré, adresse post
 const HEBERGEUR = {
   nom: 'Vercel Inc.',
   adresse: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
+  // Le numéro de téléphone de l'hébergeur fait partie des mentions attendues. Le reprendre de la
+  // page légale de Vercel (vercel.com/legal) : les annuaires d'entreprises en donnent d'autres.
+  telephone: null,
   site: 'https://vercel.com',
 }
 
 // Avertit au build tant que des mentions manquent, sans rien exposer au public.
 export async function getStaticProps() {
-  const manquants = Object.entries({ ...EDITEUR, mediateur: MEDIATEUR })
+  const manquants = Object.entries({ ...EDITEUR, mediateur: MEDIATEUR, hebergeurTelephone: HEBERGEUR.telephone })
     .filter(([, valeur]) => !valeur)
     .map(([champ]) => champ)
   if (manquants.length) {
@@ -96,6 +101,9 @@ export default function MentionsLegales() {
               <ul className="list-unstyled mb-5">
                 <Ligne label="Société">{HEBERGEUR.nom}</Ligne>
                 <Ligne label="Adresse">{HEBERGEUR.adresse}</Ligne>
+                <Ligne label="Téléphone">
+                  {HEBERGEUR.telephone && <a href={`tel:${HEBERGEUR.telephone.replace(/\s/g, '')}`}>{HEBERGEUR.telephone}</a>}
+                </Ligne>
                 <Ligne label="Site">
                   <a href={HEBERGEUR.site} target="_blank" rel="noopener noreferrer">{HEBERGEUR.site.replace('https://', '')}</a>
                 </Ligne>
@@ -130,9 +138,13 @@ export default function MentionsLegales() {
               <p className="mb-5">
                 Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et
                 Libertés, les informations que vous nous transmettez (formulaires, prise de rendez-vous, newsletter) font
-                l&apos;objet d&apos;un traitement destiné à répondre à vos demandes et à assurer votre accompagnement. Vous
-                disposez d&apos;un droit d&apos;accès, de rectification, de suppression et d&apos;opposition, à exercer à
-                l&apos;adresse <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>. Pour en savoir plus, consultez notre{' '}
+                l&apos;objet d&apos;un traitement destiné à répondre à vos demandes et à assurer votre accompagnement. Elles sont
+                traitées par RPAM et par ses prestataires techniques : Vercel Inc. (hébergement du site et mesure d&apos;audience
+                agrégée, sans cookie), Cal.com (agenda de prise de rendez-vous, instance européenne) et Formspree
+                (inscriptions à la newsletter). Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement,
+                de limitation, d&apos;opposition et de portabilité, à exercer à l&apos;adresse{' '}
+                <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>. Vous pouvez aussi introduire une réclamation auprès de
+                la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>). Pour en savoir plus, consultez notre{' '}
                 <a href="/docs/Politique_de_confidentialite_RPAM_v2.pdf" target="_blank" rel="noopener">politique de confidentialité (PDF)</a>.
               </p>
 

@@ -62,22 +62,18 @@ export default function About() {
                   style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.2)' }}>
                   <div className="d-flex justify-content-around mb-4">
                     <div>
-                      <h2 className="text-white fw-800 mb-0">5+</h2>
-                      <span className="text-white-50 fs-14">Années d&apos;expérience</span>
+                      <h2 className="text-white fw-800 mb-0 fs-24">Guidance</h2>
+                      <span className="text-white-50 fs-14">Clarifier son projet</span>
                     </div>
                     <div>
-                      <h2 className="text-white fw-800 mb-0">100+</h2>
-                      <span className="text-white-50 fs-14">Clients accompagnés</span>
+                      <h2 className="text-white fw-800 mb-0 fs-24">Up Training</h2>
+                      <span className="text-white-50 fs-14">Monter en compétences</span>
                     </div>
                   </div>
                   <div className="d-flex justify-content-around">
                     <div>
-                      <h2 className="text-white fw-800 mb-0">95%</h2>
-                      <span className="text-white-50 fs-14">Taux de satisfaction</span>
-                    </div>
-                    <div>
-                      <h2 className="text-white fw-800 mb-0">3</h2>
-                      <span className="text-white-50 fs-14">Services clés</span>
+                      <h2 className="text-white fw-800 mb-0 fs-24">JobGetting</h2>
+                      <span className="text-white-50 fs-14">Décrocher son poste</span>
                     </div>
                   </div>
                 </div>
@@ -99,11 +95,6 @@ export default function About() {
                 <div className="about-image-wrapper" style={{ position: 'relative' }}>
                   <img src="/images/logo-rpam.png" alt="Mission RPAM" className="img-fluid"
                     style={{ maxWidth: '300px' }} />
-                  <div className="floating-badge position-absolute"
-                    style={{ bottom: '-20px', right: '-20px', background: 'linear-gradient(135deg, #ecab23 0%, #f7931e 100%)', padding: '20px 30px', borderRadius: '15px', boxShadow: '0 15px 40px rgba(255,107,53,0.3)' }}>
-                    <span className="text-white fw-700 fs-24">+5 ans</span>
-                    <span className="text-white d-block fs-13">d&apos;expertise</span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -142,7 +133,7 @@ export default function About() {
                       </div>
                     </div>
                     <div style={{ overflowWrap: 'break-word', minWidth: '0' }}>
-                      <h6 className="fw-700 text-dark mb-1">Expertise reconnue</h6>
+                      <h6 className="fw-700 text-dark mb-1">Expertise professionnelle</h6>
                       <p className="fs-14 text-medium-gray mb-0">Une équipe de professionnels</p>
                     </div>
                   </div>
@@ -162,7 +153,7 @@ export default function About() {
                 parcours</span>
               <h2 className="fw-800 text-dark mb-4">Notre <span style={{ color: '#ecab23' }}>Histoire</span></h2>
               <p className="fs-17 text-medium-gray">
-                Depuis plus de 5 ans, nous analysons les défis liés à l&apos;insertion et à l&apos;évolution
+                Nous analysons les défis liés à l&apos;insertion et à l&apos;évolution
                 professionnelle pour mieux vous accompagner.
               </p>
             </div>
@@ -499,8 +490,7 @@ export default function About() {
             <div className="col-lg-8 mx-auto text-center" data-aos="fade-up">
               <h2 className="fw-800 text-white mb-4 display-6">Prêt à transformer votre carrière ?</h2>
               <p className="fs-18 text-white-50 mb-5" style={{ maxWidth: '600px', margin: '0 auto' }}>
-                Rejoignez les centaines de professionnels qui ont déjà fait confiance à RPAM pour atteindre
-                leurs objectifs.
+                Faites le point avec un coach RPAM et avancez vers vos objectifs professionnels.
               </p>
               <div className="d-flex gap-3 justify-content-center flex-wrap">
                 <Link href="/booking" className="btn btn-rounded px-5 py-3 fw-600"

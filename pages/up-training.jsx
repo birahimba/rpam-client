@@ -24,6 +24,38 @@ const schema = [
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Qu'est-ce qu'Up Training ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Up Training (parfois écrit « Uptraining ») est l'accompagnement de RPAM pour monter en compétences : un coach construit avec vous un programme de formation sur mesure, technique et comportemental, puis suit votre progression. Il se fait sur rendez-vous."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelle différence entre Up Training, Guidance et JobGetting ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les trois accompagnements de RPAM répondent à trois objectifs. Guidance sert à clarifier son projet professionnel. Up Training sert à monter en compétences. JobGetting sert à décrocher un poste, en ligne sur RPAM Connect."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment renforcer ses compétences professionnelles avec Up Training ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le programme suit quatre étapes : un diagnostic de vos compétences actuelles, la formation aux compétences techniques et comportementales visées, le développement du leadership et des soft skills, puis un plan de progression suivi par votre coach."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Up Training se fait-il en ligne ou en présentiel ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L'accompagnement se fait avec un coach, sur rendez-vous, en ligne ou en présentiel. Des webinaires et des ressources en ligne complètent les séances."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Qu'est-ce qu'une formation sur mesure ?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -35,7 +67,7 @@ const schema = [
         "name": "Quels sont les soft skills les plus importants en entreprise ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Les soft skills les plus valorisés sur le marché de l'emploi incluent : la communication, la gestion du stress, le leadership, l'adaptabilité, le travail en équipe et la résolution de problèmes. RPAM vous aide à identifier et développer ces compétences comportementales clés."
+          "text": "Parmi les soft skills que les employeurs recherchent le plus souvent figurent : la communication, la gestion du stress, le leadership, l'adaptabilité, le travail en équipe et la résolution de problèmes. RPAM vous aide à identifier et développer ces compétences comportementales clés."
         }
       },
       {
@@ -43,7 +75,7 @@ const schema = [
         "name": "Comment fonctionne le coaching personnalisé Up Training ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Le coaching Up Training démarre par une analyse de vos compétences actuelles et de vos objectifs professionnels. RPAM construit ensuite un programme de formation individualisé combinant apports théoriques, exercices pratiques et suivi régulier pour garantir votre progression."
+          "text": "Le coaching Up Training démarre par une analyse de vos compétences actuelles et de vos objectifs professionnels. RPAM construit ensuite un programme de formation individualisé combinant apports théoriques, exercices pratiques et suivi régulier pour mesurer votre progression."
         }
       }
     ]
@@ -166,7 +198,7 @@ const ETAPES = [
 ]
 
 const RESULTATS = [
-  "Une montée en compétences rapide et efficace.",
+  "Une montée en compétences structurée, avec un suivi de votre progression.",
   "Une meilleure employabilité et des opportunités de carrière élargies.",
   "Une capacité renforcée à s'adapter aux évolutions du marché.",
   "Un développement personnel et professionnel durable.",
@@ -216,7 +248,7 @@ const RESSOURCES = {
       "icone": "fas fa-graduation-cap",
       "etiquette": "Compétences & CPF",
       "titre": "Reconversion professionnelle : formations et stratégies 2026",
-      "texte": "CPF, formations qualifiantes, secteurs porteurs : toutes les ressources pour financer et réussir votre montée en compétences.",
+      "texte": "CPF, formations qualifiantes, secteurs porteurs : les ressources pour comprendre les financements possibles et réussir votre montée en compétences.",
       "action": "Lire l'article"
     }
   ],
@@ -236,8 +268,8 @@ export default function UpTraining() {
   return (
     <>
       <SEOHead
-        title="Up Training – Formations sur mesure &amp; développement de compétences | RPAM"
-        description="Formation professionnelle sur mesure avec RPAM : développement des compétences techniques et soft skills, coaching personnalisé. Montez en compétences et restez compétitif sur le marché de l'emploi."
+        title="Up Training : formation sur mesure et montée en compétences | RPAM"
+        description="Up Training, la formation sur mesure RPAM : renforcez vos compétences techniques et soft skills avec un coach, sur rendez-vous, en ligne ou en présentiel."
         canonical="https://www.rpam.fr/up-training"
         schema={schema}
       />

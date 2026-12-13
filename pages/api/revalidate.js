@@ -14,11 +14,13 @@
 //   { "slug": "mon-article" }   // slug facultatif : absent, seules les listes
 //                               // sont régénérées
 //
-// La réponse liste les chemins réellement régénérés. Un slug supprimé est un
+// La réponse liste les chemins réellement régénérés, et l'état de la notification
+// IndexNow (« sent », « skipped » ou « failed » : jamais bloquante). Un slug supprimé est un
 // appel normal : la page sera régénérée, getStaticProps renverra notFound et
 // l'URL basculera en 404.
 
 import crypto from 'crypto'
+import { notifierIndexNow } from '../../lib/indexnow'
 
 // Listes à rafraîchir à chaque changement, quel que soit l'article concerné.
 const LIST_PATHS = ['/', '/blogs', '/reconversion-professionnelle', '/cv-ats', '/formation-ia', '/linkedin-recruteurs']
@@ -75,5 +77,9 @@ export default async function handler(req, res) {
     }
   }
 
-  return res.status(failed.length > 0 ? 207 : 200).json({ revalidated, failed })
+  // Bing (donc ChatGPT Search et Copilot) est prévenu de l'article touché et de la liste du
+  // blog ; les guides, eux, ne changent pas à chaque publication. Inerte sans INDEXNOW_KEY.
+  const indexnow = await notifierIndexNow(slug ? [`/blog/${slug}`, '/blogs'] : ['/blogs'])
+
+  return res.status(failed.length > 0 ? 207 : 200).json({ revalidated, failed, indexnow })
 }

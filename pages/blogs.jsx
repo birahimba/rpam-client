@@ -43,6 +43,11 @@ function Newsletter() {
             <button type="submit" disabled={statut === 'loading'}>
               {statut === 'loading' ? 'Envoi…' : 'S’abonner'}
             </button>
+            <p className={blog.lettreInfo}>
+              En vous inscrivant, vous acceptez de recevoir la newsletter de RPAM, une fois par mois. Désinscription à tout moment en écrivant à{' '}
+              <a href="mailto:contact@rpam.fr">contact@rpam.fr</a>. Vos données sont traitées selon notre{' '}
+              <a href="/docs/Politique_de_confidentialite_RPAM_v2.pdf" target="_blank" rel="noopener">politique de confidentialité</a>.
+            </p>
             <p className={blog.lettreStatut} role="status">
               {statut === 'success' && 'Merci, votre inscription est enregistrée.'}
               {statut === 'error' && 'Une erreur s’est produite. Écrivez-nous à contact@rpam.fr.'}

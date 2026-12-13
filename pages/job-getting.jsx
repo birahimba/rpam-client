@@ -97,7 +97,7 @@ const POUR_VOUS = {
       "points": [
         "Vos CV et lettres de motivation n'attirent pas l'attention des recruteurs.",
         "Vous obtenez peu ou pas de réponses à vos candidatures.",
-        "Vos candidatures sont rejetées par les algorithmes des plateformes de recrutement."
+        "Vous ne savez pas si votre CV est bien lu par les logiciels de tri des candidatures (ATS)."
       ]
     },
     {

@@ -159,7 +159,7 @@ const ETAPES = [
     "points": [
       "Analyse des secteurs porteurs et opportunités du marché.",
       "Recherche des métiers en adéquation avec vos compétences et aspirations.",
-      "Identification des écarts de compétences et solutions pour les combler."
+      "Identification des écarts de compétences et solutions pour les combler, par exemple [apprendre à utiliser l'IA au travail](/formation-ia)."
     ]
   },
   {
@@ -223,7 +223,7 @@ const RESSOURCES = {
       "icone": "fas fa-arrows-rotate",
       "etiquette": "Reconversion & Bilan",
       "titre": "Reconversion professionnelle à 30, 40 ou 50 ans",
-      "texte": "Bilan de compétences, CPF et étapes clés pour clarifier votre projet et réussir votre transition.",
+      "texte": "Bilan de compétences et étapes clés pour clarifier votre projet et réussir votre transition.",
       "action": "Lire l'article"
     },
     {

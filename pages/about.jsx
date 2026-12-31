@@ -26,7 +26,7 @@ export default function About() {
   return (
     <Layout>
       <SEOHead
-        title="Réseau Professionnel Arvy Motivation (RPAM) – Cabinet de Coaching Professionnel"
+        title="Qui sommes-nous ? RPAM, cabinet de coaching professionnel"
         description="RPAM, cabinet spécialisé en coaching professionnel et orientation de carrière en France. Reconversion professionnelle, bilan de compétences, coaching emploi — accompagnement humain et personnalisé."
         canonical="https://www.rpam.fr/about"
         schema={schema}

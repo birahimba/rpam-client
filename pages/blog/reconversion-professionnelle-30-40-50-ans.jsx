@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     question: "Le bilan de compétences est-il obligatoire pour se reconvertir ?",
-    answer: "Non, il n'est pas obligatoire, mais il est fortement recommandé. Il vous permet de clarifier votre projet, d'identifier vos compétences transférables et d'éviter une reconversion mal ciblée. Il dure en général 16 à 24 heures et est entièrement finançable par le CPF."
+    answer: "Non, il n'est pas obligatoire, mais il est fortement recommandé. Il vous permet de clarifier votre projet, d'identifier vos compétences transférables et d'éviter une reconversion mal ciblée. Il dure 24 heures au maximum."
   },
   {
     question: "Comment RPAM peut-il m'aider dans ma reconversion ?",

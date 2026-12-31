@@ -138,7 +138,7 @@ const POUR_VOUS = {
       "points": [
         "Votre secteur évolue rapidement et vous avez du mal à suivre les nouvelles tendances.",
         "Vous constatez que les recruteurs recherchent des compétences que vous ne maîtrisez pas encore.",
-        "Vous ressentez une insécurité professionnelle face aux mutations technologiques."
+        "Vous ressentez une insécurité professionnelle face aux mutations technologiques (voir notre guide pour [se servir de l'IA dans son métier](/formation-ia))."
       ]
     },
     {
@@ -246,9 +246,9 @@ const RESSOURCES = {
     {
       "href": "/blog/reconversion-professionnelle-30-40-50-ans",
       "icone": "fas fa-graduation-cap",
-      "etiquette": "Compétences & CPF",
+      "etiquette": "Compétences & reconversion",
       "titre": "Reconversion professionnelle : formations et stratégies 2026",
-      "texte": "CPF, formations qualifiantes, secteurs porteurs : les ressources pour comprendre les financements possibles et réussir votre montée en compétences.",
+      "texte": "Formations qualifiantes, secteurs porteurs, étapes clés : les ressources pour préparer votre changement de métier.",
       "action": "Lire l'article"
     }
   ],

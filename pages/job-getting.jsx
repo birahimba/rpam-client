@@ -97,7 +97,7 @@ const POUR_VOUS = {
       "points": [
         "Vos CV et lettres de motivation n'attirent pas l'attention des recruteurs.",
         "Vous obtenez peu ou pas de réponses à vos candidatures.",
-        "Vous ne savez pas si votre CV est bien lu par les logiciels de tri des candidatures (ATS)."
+        "Vous ne savez pas si votre CV est bien lu par [les logiciels de tri des candidatures (ATS)](/cv-ats)."
       ]
     },
     {
@@ -142,7 +142,7 @@ const ETAPES = [
   {
     "titre": "Optimisation de votre Candidature",
     "points": [
-      "Création d'un CV percutant et optimisé pour les recruteurs et les algorithmes ATS.",
+      "Création d'[un CV compatible avec les ATS](/cv-ats) et convaincant pour les recruteurs.",
       "Rédaction de lettres de motivation convaincantes, adaptées à chaque offre.",
       "Optimisation de votre profil LinkedIn pour maximiser votre visibilité."
     ]

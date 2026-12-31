@@ -11,6 +11,7 @@ import { useAncres } from '../components/home/defilement'
 import { Anneau, Ponctuation, Icone, IconeLinkedIn, COULEURS } from '../components/home/brand'
 import styles from '../components/home/home.module.css'
 import { POLICES } from '../components/home/polices'
+import { choisirPourAccueil } from '../components/guide/articles'
 import { GUIDES } from '../components/guide/liste'
 import { fetchArticles } from '../lib/blog-api'
 import { CAPTURES_CONNECT } from '../lib/connect-screens'
@@ -518,7 +519,7 @@ function BarreMobile() {
 export async function getStaticProps() {
   const articles = await fetchArticles()
   return {
-    props: { articles: articles.slice(0, 3) },
+    props: { articles: choisirPourAccueil(articles) },
     revalidate: 300,
   }
 }

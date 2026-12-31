@@ -11,6 +11,9 @@
 .blocs li,
 .points li,
 .tuiles li { background: var(--brume); border: 1px solid transparent; }
+.brume .blocs li,
+.brume .points li,
+.brume .tuiles li { background: #ffffff; border-color: var(--trait); }
 
 /* ---------- Haut de page ---------- */
 .accroche { position: relative; overflow: hidden; background: var(--brume); }

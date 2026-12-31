@@ -2,6 +2,7 @@ import Link from 'next/link'
 import BlogCadre from '../blog/BlogCadre'
 import AppelBlog from '../blog/AppelBlog'
 import CarteAccompagnement from '../home/CarteAccompagnement'
+import Texte from '../blog/Texte'
 import { insecables } from '../blog/outils'
 import { Anneau, Icone } from '../home/brand'
 import { ACCOMPAGNEMENTS } from '../../lib/accompagnements'
@@ -104,7 +105,7 @@ export default function PageAccompagnement({
                   <div>
                     <h3>{insecables(s.titre)}</h3>
                     <ul>
-                      {s.points.map((p) => <li key={p}>{insecables(p)}</li>)}
+                      {s.points.map((p) => <li key={p}><Texte>{p}</Texte></li>)}
                     </ul>
                   </div>
                 </li>
@@ -130,7 +131,7 @@ export default function PageAccompagnement({
                   <div>
                     <h3>{insecables(etape.titre)}</h3>
                     <ul>
-                      {etape.points.map((p) => <li key={p}>{insecables(p)}</li>)}
+                      {etape.points.map((p) => <li key={p}><Texte>{p}</Texte></li>)}
                     </ul>
                   </div>
                 </li>

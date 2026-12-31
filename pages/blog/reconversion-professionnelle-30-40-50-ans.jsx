@@ -37,7 +37,7 @@ const schema = {
         {
           "@type": "Question",
           "name": "Quelles aides financières existent pour une reconversion ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Le PTP, l'AIF via France Travail, et le dispositif Pro-A peuvent financer votre reconversion." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Le PTP, l'AIF via France Travail, et la période de reconversion peuvent financer votre reconversion." }
         },
         {
           "@type": "Question",
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     question: "Quelles aides financières existent pour une reconversion ?",
-    answer: "Plusieurs dispositifs peuvent financer votre reconversion : le PTP qui maintient votre salaire pendant la formation, l'AIF via France Travail pour les demandeurs d'emploi, et le dispositif Pro-A pour les salariés."
+    answer: "Plusieurs dispositifs peuvent financer votre reconversion : le PTP qui maintient votre salaire pendant la formation, l'AIF via France Travail pour les demandeurs d'emploi, et la période de reconversion pour les salariés, qui remplace la Pro-A depuis 2026."
   },
   {
     question: "Combien de temps dure une reconversion professionnelle ?",
@@ -218,7 +218,7 @@ export default function ReconversionArticle({ aLire }) {
         <p>En 2026, les dispositifs de financement sont nombreux :</p>
         <ul>
           <li><strong>PTP (Projet de Transition Professionnelle)</strong> : vous permet de suivre une formation longue tout en maintenant votre salaire.</li>
-          <li><strong>Pro-A</strong> : pour les salariés en reconversion dans leur entreprise.</li>
+          <li><strong>Période de reconversion</strong> : pour les salariés, elle remplace la Pro-A depuis le 1er janvier 2026.</li>
           <li><strong>AIF (Aide Individuelle à la Formation)</strong> : via France Travail, pour les demandeurs d&apos;emploi.</li>
           <li><strong>Contrat de professionnalisation ou d&apos;apprentissage</strong> : ouvert aux adultes, pour se former en alternance.</li>
         </ul>

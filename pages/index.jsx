@@ -3,6 +3,7 @@ import Link from 'next/link'
 import SEOHead from '../components/SEOHead'
 import HomeHeader, { Annonce } from '../components/home/HomeHeader'
 import HomeFooter from '../components/home/HomeFooter'
+import Appareils from '../components/home/Appareils'
 import Capture from '../components/home/Capture'
 import CarteAccompagnement from '../components/home/CarteAccompagnement'
 import useApparitions from '../components/home/useApparitions'
@@ -46,9 +47,9 @@ const ATOUTS_CONNECT = [
 ]
 
 const VUES_CONNECT = [
-  { cle: 'parcours', titre: 'Votre parcours', legende: 'chaque étape, détaillée', alt: 'RPAM Connect : le parcours d’accompagnement, étape par étape' },
-  { cle: 'taches', titre: 'Vos tâches', legende: 'ce qu’il reste à faire', alt: 'RPAM Connect : la liste des tâches à réaliser' },
-  { cle: 'coach', titre: 'Votre coach', legende: 'un interlocuteur dédié', alt: 'RPAM Connect : la fiche du coach dédié, avec l’envoi de message' },
+  { cle: 'parcours', titre: 'Votre parcours', legende: 'chaque étape, détaillée', alt: 'RPAM Connect : le parcours, avec l’étape en cours et ses actions à cocher' },
+  { cle: 'coach', titre: 'Votre coach', legende: 'son message après la séance', alt: 'RPAM Connect : le message du coach après une séance, suivi des tâches à faire' },
+  { cle: 'ressources', titre: 'Vos ressources', legende: 'choisies pour votre étape', alt: 'RPAM Connect : une ressource recommandée pour l’étape en cours' },
 ]
 
 const QUESTIONS = [
@@ -183,7 +184,7 @@ function Hero() {
                   <span><Anneau width="20" height="20" epaisseur={15} /> RPAM Connect</span>
                   <em className={styles.etiquetteVerte}>En ligne</em>
                 </span>
-                <Capture capture={CAPTURES_CONNECT.tableauDeBord} alt="" sizes="270px" className={styles.captureImage} />
+                <Capture capture={CAPTURES_CONNECT.aFaire} alt="" sizes="270px" className={styles.captureImage} />
               </a>
             </div>
           </div>
@@ -347,23 +348,13 @@ function Connect() {
             <p className={styles.dejaInscrit}>Déjà inscrit ? <a href="https://connect.rpam.fr/login">Se connecter</a></p>
           </div>
 
-          <div className={`${styles.appareils} ${CAPTURES_CONNECT.mobile ? styles.avecTelephone : ''}`} {...apparition(160)}>
-            <div className={styles.navigateur}>
-              <div className={styles.navigateurBarre}>
-                <span aria-hidden="true" className={styles.navigateurPoints}><i /><i /><i /></span>
-                <span className={styles.navigateurAdresse}><Icone nom="cadenas" taille={12} epaisseur={2.2} /> connect.rpam.fr</span>
-              </div>
-              <Capture capture={CAPTURES_CONNECT.tableauDeBord} alt="L’écran d’accueil de RPAM Connect : parcours actif, prochaine séance et coach dédié" sizes="(max-width: 980px) 100vw, 700px" className={styles.captureImage} />
-            </div>
-            {CAPTURES_CONNECT.mobile && (
-              <div className={styles.telephone}>
-                <div>
-                  <span className={styles.encoche} aria-hidden="true" />
-                  <Capture capture={CAPTURES_CONNECT.mobile} alt="RPAM Connect sur téléphone" sizes="190px" />
-                </div>
-              </div>
-            )}
-          </div>
+          <Appareils
+            ecran={CAPTURES_CONNECT.accueil}
+            alt="L’accueil de RPAM Connect : la prochaine tâche à faire, le coach, la prochaine séance et l’avancement du parcours"
+            telephone={CAPTURES_CONNECT.parcoursTelephone}
+            altTelephone="Le parcours sur téléphone, étape par étape"
+            {...apparition(160)}
+          />
         </div>
 
         <div className={styles.vues}>

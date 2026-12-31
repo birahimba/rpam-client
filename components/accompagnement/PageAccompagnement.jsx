@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import BlogCadre from '../blog/BlogCadre'
 import AppelBlog from '../blog/AppelBlog'
+import Appareils from '../home/Appareils'
 import CarteAccompagnement from '../home/CarteAccompagnement'
 import { insecables } from '../blog/outils'
 import { Anneau, Icone } from '../home/brand'
@@ -40,7 +41,7 @@ function Titre({ id, surtitre, titre, children }) {
 
 export default function PageAccompagnement({
   nom, format, titre, accroche, principale, secondaire, bref,
-  pourVous, etapes, resultats, formats, faqs, ressources, appel,
+  pourVous, etapes, enLigne, resultats, formats, faqs, ressources, appel,
 }) {
   const offre = ACCOMPAGNEMENTS.find((a) => a.nom === nom)
   const autres = ACCOMPAGNEMENTS.filter((a) => a.nom !== nom)
@@ -138,6 +139,20 @@ export default function PageAccompagnement({
             </ol>
           </div>
         </section>
+
+        {/* Seulement pour un accompagnement suivi sur RPAM Connect. */}
+        {enLigne && (
+          <section aria-labelledby="en-ligne-titre" className={guide.section}>
+            <div className={`${blog.large} ${css.enLigne}`}>
+              <div className={css.titre}>
+                <p className={styles.surtitre}>RPAM Connect</p>
+                <h2 id="en-ligne-titre" className={styles.titreMoyen}>{insecables(enLigne.titre)}</h2>
+                <p>{insecables(enLigne.texte)}</p>
+              </div>
+              <Appareils {...enLigne.captures} className={css.enLigneEcrans} {...apparition(1)} />
+            </div>
+          </section>
+        )}
 
         <section id="resultats" aria-labelledby="resultats-titre" className={css.resultats}>
           <Anneau r={40} epaisseur={1.4} trait="76 175" couleurs={{ cyan: '#12c5d6', ambre: '#ecab23' }} className={css.resultatsAnneau} />

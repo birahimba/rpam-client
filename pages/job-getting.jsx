@@ -1,5 +1,6 @@
 import SEOHead from '../components/SEOHead'
 import PageAccompagnement from '../components/accompagnement/PageAccompagnement'
+import { CAPTURES_CONNECT } from '../lib/connect-screens'
 import { ORGANIZATION_REF } from '../lib/organization'
 
 const schema = [
@@ -173,6 +174,17 @@ const ETAPES = [
   }
 ]
 
+const EN_LIGNE = {
+  titre: "Vos offres et votre coach, au même endroit",
+  texte: "Dans votre espace, vous triez les offres qui correspondent à vos critères, vous préparez vos candidatures et vous suivez chaque étape avec votre coach.",
+  captures: {
+    ecran: CAPTURES_CONNECT.offres,
+    alt: "RPAM Connect : la page Mes offres, avec les offres à trier, en préparation et envoyées",
+    telephone: CAPTURES_CONNECT.coachTelephone,
+    altTelephone: "Le message du coach après une séance, sur téléphone",
+  },
+}
+
 const RESULTATS = [
   "Une recherche d'emploi plus efficace et ciblée.",
   "Un CV et un profil LinkedIn optimisés pour les recruteurs.",
@@ -263,6 +275,7 @@ export default function JobGetting() {
         bref={EN_BREF}
         pourVous={POUR_VOUS}
         etapes={ETAPES}
+        enLigne={EN_LIGNE}
         resultats={RESULTATS}
         formats={FORMATS}
         faqs={FAQS}

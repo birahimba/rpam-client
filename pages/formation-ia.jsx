@@ -37,8 +37,8 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Se former à l'intelligence artificielle au travail en 2026 | RPAM",
-    "description": "Guide complet pour se former à l'IA sans être développeur. Outils, compétences, formations : RPAM vous accompagne dans votre montée en compétences sur l'intelligence artificielle.",
+    "name": "Formation IA au travail : le guide 2026, sans coder | RPAM",
+    "description": "Formation IA au travail, sans être développeur : les outils à connaître, les compétences à développer et la méthode pour débuter, avec un coach RPAM.",
     "url": "https://www.rpam.fr/formation-ia",
     "publisher": ORGANIZATION_REF,
     "breadcrumb": {
@@ -98,8 +98,8 @@ export default function FormationIa({ articles }) {
   return (
     <>
       <SEOHead
-        title="Se former à l'intelligence artificielle au travail en 2026 | RPAM"
-        description="Guide complet pour se former à l'IA sans être développeur. Outils, compétences, formations : RPAM vous accompagne dans votre montée en compétences sur l'intelligence artificielle."
+        title="Formation IA au travail : le guide 2026, sans coder | RPAM"
+        description="Formation IA au travail, sans être développeur : les outils à connaître, les compétences à développer et la méthode pour débuter, avec un coach RPAM."
         canonical="https://www.rpam.fr/formation-ia"
         schema={schema}
       />
@@ -108,7 +108,7 @@ export default function FormationIa({ articles }) {
         rubrique="Intelligence artificielle"
         icone="fas fa-robot"
         arc="sarcelle"
-        titre={"Se former à l'intelligence artificielle au travail en 2026"}
+        titre={"Formation IA : se former à l'intelligence artificielle au travail en 2026"}
         chapo={"Aucune compétence technique requise. Découvrez les outils, les compétences et la méthode pour intégrer l'IA dans votre quotidien professionnel et prendre une longueur d'avance."}
         action={"Me former à l'IA avec RPAM"}
         service={{ href: "/up-training", label: "Découvrir Up Training" }}

@@ -159,7 +159,7 @@ const ETAPES = [
     "points": [
       "Analyse des secteurs porteurs et opportunités du marché.",
       "Recherche des métiers en adéquation avec vos compétences et aspirations.",
-      "Identification des écarts de compétences et solutions pour les combler."
+      "Identification des écarts de compétences et solutions pour les combler, par exemple [apprendre à utiliser l'IA au travail](/formation-ia)."
     ]
   },
   {

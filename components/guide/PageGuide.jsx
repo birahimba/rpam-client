@@ -2,6 +2,7 @@ import Link from 'next/link'
 import BlogCadre from '../blog/BlogCadre'
 import CarteArticle from '../blog/CarteArticle'
 import AppelBlog from '../blog/AppelBlog'
+import Texte from '../blog/Texte'
 import CartesGuides from './CartesGuides'
 import { insecables } from '../blog/outils'
 import { Anneau, Ponctuation, Icone } from '../home/brand'
@@ -49,7 +50,7 @@ function Blocs({ id, className, blocs, ...entete }) {
             <li key={bloc.title} {...apparition(i)}>
               <span className={guide.pictogramme} aria-hidden="true"><i className={`fas ${bloc.icon}`} /></span>
               <h3>{insecables(bloc.title)}</h3>
-              <p>{insecables(bloc.text)}</p>
+              <p><Texte>{bloc.text}</Texte></p>
             </li>
           ))}
         </ul>
@@ -153,7 +154,7 @@ export default function PageGuide({
                   <span className={guide.numero} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <h3>{insecables(etape.title)}</h3>
-                    <p>{insecables(etape.desc)}</p>
+                    <p><Texte>{etape.desc}</Texte></p>
                   </div>
                 </li>
               ))}
@@ -170,7 +171,7 @@ export default function PageGuide({
                   <span className={guide.pictogramme} aria-hidden="true"><i className={`fas ${point.icon}`} /></span>
                   <div>
                     <h3>{insecables(point.titre)}</h3>
-                    {point.texte && <p>{insecables(point.texte)}</p>}
+                    {point.texte && <p><Texte>{point.texte}</Texte></p>}
                   </div>
                 </li>
               ))}

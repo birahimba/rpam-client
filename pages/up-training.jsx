@@ -138,7 +138,7 @@ const POUR_VOUS = {
       "points": [
         "Votre secteur évolue rapidement et vous avez du mal à suivre les nouvelles tendances.",
         "Vous constatez que les recruteurs recherchent des compétences que vous ne maîtrisez pas encore.",
-        "Vous ressentez une insécurité professionnelle face aux mutations technologiques."
+        "Vous ressentez une insécurité professionnelle face aux mutations technologiques (voir notre guide pour [se servir de l'IA dans son métier](/formation-ia))."
       ]
     },
     {

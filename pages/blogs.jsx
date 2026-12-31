@@ -3,6 +3,7 @@ import SEOHead from '../components/SEOHead'
 import BlogCadre from '../components/blog/BlogCadre'
 import CarteArticle from '../components/blog/CarteArticle'
 import AppelBlog from '../components/blog/AppelBlog'
+import { tousLesArticles } from '../components/guide/articles'
 import CartesGuides from '../components/guide/CartesGuides'
 import { Ponctuation, IconeLinkedIn } from '../components/home/brand'
 import styles from '../components/home/home.module.css'
@@ -61,7 +62,7 @@ function Newsletter() {
 
 export async function getStaticProps() {
   return {
-    props: { articles: await fetchArticles() },
+    props: { articles: tousLesArticles(await fetchArticles()) },
     revalidate: 300,
   }
 }

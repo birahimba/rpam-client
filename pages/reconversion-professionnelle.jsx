@@ -8,13 +8,13 @@ import { ORGANIZATION_REF } from '../lib/organization'
 // Chaque réponse ne contient que des éléments établis par les textes officiels (service-public.fr, Code du travail)
 // ou attribués à leur source. Retirés faute de source ou parce qu'inexacts :
 //  - « un bilan de compétences dure 3 mois maximum » : la limite légale est de 24 heures, étalées en général sur plusieurs semaines
-//  - « depuis 2023, une participation de 100 € » : le reste à charge du CPF date de mai 2024 et a été revalorisé depuis
 //  - « 58 % des actifs envisagent une reconversion », « 85 % retrouvent un emploi adapté », « +12 % de salaire » : aucune étude trouvée
+// Pas de mention du CPF : RPAM n'est pas certifié Qualiopi (décembre 2026) et ses parcours ne sont pas finançables.
 const FAQS = [
   {
     id: 'faq1',
     q: 'Qu\'est-ce qu\'un bilan de compétences ?',
-    a: 'Le bilan de compétences est un dispositif permettant d\'analyser vos compétences, aptitudes et motivations pour définir un projet professionnel réaliste. Il est limité à 24 heures, réparties en général sur plusieurs semaines, et se déroule en trois phases : préliminaire, d\'investigation puis de conclusions. Il peut être financé avec le CPF lorsque le prestataire est référencé sur Mon compte formation. RPAM vous accompagne tout au long de cette démarche.',
+    a: 'Le bilan de compétences est un dispositif permettant d\'analyser vos compétences, aptitudes et motivations pour définir un projet professionnel réaliste. Il est limité à 24 heures, réparties en général sur plusieurs semaines, et se déroule en trois phases : préliminaire, d\'investigation puis de conclusions. RPAM vous accompagne tout au long de cette démarche.',
   },
   {
     id: 'faq2',
@@ -23,8 +23,8 @@ const FAQS = [
   },
   {
     id: 'faq3',
-    q: 'Comment financer sa reconversion avec le CPF ?',
-    a: 'Le Compte Personnel de Formation (CPF) permet de financer des formations certifiantes, des bilans de compétences et des VAE. Depuis mai 2024, une participation forfaitaire peut rester à votre charge (100 € à l\'origine, 150 € depuis avril 2026). Les demandeurs d\'emploi et les salariés dont l\'employeur abonde le financement en sont notamment exonérés. Vérifiez le montant en vigueur et votre situation sur moncompteformation.gouv.fr. RPAM vous aide à y voir clair dans vos droits.',
+    q: 'Comment financer une formation de reconversion ?',
+    a: 'Cela dépend de votre situation. Si vous êtes salarié et que la formation figure au plan de développement des compétences de votre entreprise, l\'employeur en paie les frais. Si vous êtes demandeur d\'emploi, France Travail peut accorder une aide individuelle à la formation (AIF) après examen de votre projet. Ces aides ne sont pas automatiques : renseignez-vous avant de vous inscrire.',
   },
   {
     id: 'faq4',
@@ -38,7 +38,7 @@ const schema = [
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Reconversion professionnelle en 2026 – Guide complet | RPAM",
-    "description": "Tout savoir sur la reconversion professionnelle : étapes, financement CPF, secteurs porteurs, bilan de compétences. RPAM vous accompagne à 30, 40 ou 50 ans.",
+    "description": "Tout savoir sur la reconversion professionnelle : étapes, financement, secteurs porteurs, bilan de compétences. RPAM vous accompagne à 30, 40 ou 50 ans.",
     "url": "https://www.rpam.fr/reconversion-professionnelle",
     "publisher": ORGANIZATION_REF,
     "breadcrumb": {
@@ -68,16 +68,16 @@ const KPIS = [
 ]
 
 const CONTENT_BLOCKS = [
-  { icon: 'fa-search', title: 'Bilan de compétences', text: 'Analysez vos compétences, aptitudes et motivations pour définir un projet professionnel réaliste. Il peut être financé avec le CPF.' },
-  { icon: 'fa-graduation-cap', title: 'Formation qualifiante', text: 'Accédez aux formations certifiantes adaptées à votre nouveau projet, avec un plan de financement construit selon votre situation.' },
+  { icon: 'fa-search', title: 'Bilan de compétences', text: 'Analysez vos compétences, aptitudes et motivations pour définir un projet professionnel réaliste.' },
+  { icon: 'fa-graduation-cap', title: 'Formation qualifiante', text: 'Accédez aux formations certifiantes adaptées à votre nouveau projet, en comparant leur durée, leur coût et leurs débouchés.' },
   { icon: 'fa-users', title: 'Réseau professionnel', text: 'Construisez votre réseau dans le nouveau secteur ciblé pour accélérer votre insertion et multiplier vos opportunités.' },
   { icon: 'fa-handshake', title: 'Accompagnement personnalisé', text: 'Bénéficiez d\'un suivi individuel avec un expert RPAM à chaque étape de votre transition professionnelle.' },
 ]
 
 const STEPS = [
-  { num: '1', title: 'Activer son CPF', desc: 'Connectez-vous sur moncompteformation.gouv.fr pour connaître votre solde et identifier les formations éligibles correspondant à votre projet.' },
-  { num: '2', title: 'Contacter France Travail', desc: 'Si vous êtes inscrit(e) comme demandeur d\'emploi, France Travail (ex Pôle emploi) peut compléter le financement. L\'AIF (aide individuelle à la formation) est accordée après examen de votre projet par un conseiller ; la POEI (préparation opérationnelle à l\'emploi individuelle) suppose une offre d\'emploi. Ces aides ne sont pas automatiques.' },
-  { num: '3', title: 'Se faire accompagner', desc: 'RPAM vous accompagne pour comprendre vos droits, monter votre dossier et piloter votre reconversion de A à Z.' },
+  { num: '1', title: 'Interroger son employeur', desc: 'Si vous êtes salarié(e), demandez si la formation visée peut entrer dans le plan de développement des compétences de votre entreprise. Dans ce cas, l\'employeur en paie les frais.' },
+  { num: '2', title: 'Contacter France Travail', desc: 'Si vous êtes inscrit(e) comme demandeur d\'emploi, France Travail (ex Pôle emploi) peut aider à financer une formation. L\'AIF (aide individuelle à la formation) est accordée après examen de votre projet par un conseiller ; la POEI (préparation opérationnelle à l\'emploi individuelle) suppose une offre d\'emploi. Ces aides ne sont pas automatiques.' },
+  { num: '3', title: 'Se faire accompagner', desc: 'RPAM vous aide à clarifier votre projet et à préparer les étapes de votre reconversion.' },
 ]
 
 const SECTORS = [
@@ -99,7 +99,7 @@ export default function ReconversionProfessionnelle({ articles }) {
     <>
       <SEOHead
         title="Reconversion professionnelle en 2026 : guide complet | RPAM"
-        description="Tout savoir sur la reconversion professionnelle : étapes, financement CPF, secteurs porteurs, bilan de compétences. RPAM vous accompagne à 30, 40 ou 50 ans."
+        description="Tout savoir sur la reconversion professionnelle : étapes, financement, secteurs porteurs, bilan de compétences. RPAM vous accompagne à 30, 40 ou 50 ans."
         canonical="https://www.rpam.fr/reconversion-professionnelle"
         schema={schema}
       />
@@ -109,7 +109,7 @@ export default function ReconversionProfessionnelle({ articles }) {
         icone="fas fa-arrows-rotate"
         arc="ambre"
         titre={"Réussir sa reconversion professionnelle en 2026"}
-        chapo={"Bilan de compétences, financement CPF, secteurs porteurs et accompagnement personnalisé : tout ce qu'il faut savoir pour changer de cap à 30, 40 ou 50 ans."}
+        chapo={"Bilan de compétences, financement, secteurs porteurs et accompagnement personnalisé : tout ce qu'il faut savoir pour changer de cap à 30, 40 ou 50 ans."}
         action={"Réserver ma consultation gratuite"}
         service={{ href: "/guidance", label: "Découvrir Guidance" }}
         chiffres={KPIS}

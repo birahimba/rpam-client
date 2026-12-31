@@ -24,7 +24,7 @@ const schema = {
       "publisher": ORGANIZATION_REF,
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.rpam.fr/blog/reconversion-professionnelle-30-40-50-ans" },
       "articleSection": "Reconversion professionnelle",
-      "keywords": "reconversion professionnelle, bilan de compétences, changement de carrière, CPF, orientation professionnelle"
+      "keywords": "reconversion professionnelle, bilan de compétences, changement de carrière, orientation professionnelle"
     },
     {
       "@type": "FAQPage",
@@ -37,7 +37,7 @@ const schema = {
         {
           "@type": "Question",
           "name": "Quelles aides financières existent pour une reconversion ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Le CPF, le PTP, l'AIF via France Travail, et le dispositif Pro-A peuvent financer votre reconversion." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Le PTP, l'AIF via France Travail, et le dispositif Pro-A peuvent financer votre reconversion." }
         },
         {
           "@type": "Question",
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     question: "Quelles aides financières existent pour une reconversion ?",
-    answer: "Plusieurs dispositifs peuvent financer votre reconversion : le CPF pour les formations certifiantes, le PTP qui maintient votre salaire pendant la formation, l'AIF via France Travail pour les demandeurs d'emploi, et le dispositif Pro-A pour les salariés. Le bilan de compétences est lui aussi finançable via le CPF."
+    answer: "Plusieurs dispositifs peuvent financer votre reconversion : le PTP qui maintient votre salaire pendant la formation, l'AIF via France Travail pour les demandeurs d'emploi, et le dispositif Pro-A pour les salariés."
   },
   {
     question: "Combien de temps dure une reconversion professionnelle ?",
@@ -217,7 +217,6 @@ export default function ReconversionArticle({ aLire }) {
         <h3>Étape 4 — Identifier les formations et les aides</h3>
         <p>En 2026, les dispositifs de financement sont nombreux :</p>
         <ul>
-          <li><strong>CPF (Compte Personnel de Formation)</strong> : pour financer des formations certifiantes inscrites au RNCP.</li>
           <li><strong>PTP (Projet de Transition Professionnelle)</strong> : vous permet de suivre une formation longue tout en maintenant votre salaire.</li>
           <li><strong>Pro-A</strong> : pour les salariés en reconversion dans leur entreprise.</li>
           <li><strong>AIF (Aide Individuelle à la Formation)</strong> : via France Travail, pour les demandeurs d&apos;emploi.</li>

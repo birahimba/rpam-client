@@ -38,22 +38,48 @@ function Entete({ id, surtitre, titre, texte }) {
   )
 }
 
+/** Une rubrique en cartes : pictogramme, titre et court texte. */
+function Blocs({ id, className, blocs, ...entete }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-titre`} className={className}>
+      <div className={`${blog.large} ${guide.pile}`}>
+        <Entete id={`${id}-titre`} {...entete} />
+        <ul className={guide.blocs} data-nombre={blocs.length}>
+          {blocs.map((bloc, i) => (
+            <li key={bloc.title} {...apparition(i)}>
+              <span className={guide.pictogramme} aria-hidden="true"><i className={`fas ${bloc.icon}`} /></span>
+              <h3>{insecables(bloc.title)}</h3>
+              <p>{insecables(bloc.text)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 /**
  * Gabarit commun aux guides. Chaque page fournit ses textes ; les ancres des
  * sections évitent « methode », « connect » et les autres rubriques de l'accueil,
- * que la barre de navigation surveille.
+ * que la barre de navigation surveille. `pratique` (en tête) et `cibles` (après les
+ * points) sont facultatives.
  */
 export default function PageGuide({
   adresse, rubrique, icone, arc, titre, chapo, action, service, chiffres,
-  comprendre, etapes, points, articles = [], services, faqTitre, faqs, appel,
+  pratique, comprendre, etapes, points, cibles, articles = [], services, faqTitre, faqs, appel,
 }) {
   const plan = [
+    ...(pratique ? [{ id: 'pratique', texte: pratique.titre }] : []),
     { id: 'comprendre', texte: comprendre.titre },
     { id: 'etapes', texte: etapes.titre },
     { id: 'points', texte: points.titre },
+    ...(cibles ? [{ id: 'cibles', texte: cibles.titre }] : []),
     { id: 'ressources', texte: 'Articles pour aller plus loin' },
     { id: 'questions', texte: 'Questions fréquentes' },
   ]
+  // Un fond sur deux : la rubrique « pratique », en tête, décale l'alternance des suivantes.
+  const impaire = pratique ? `${guide.section} ${guide.brume}` : guide.section
+  const paire = pratique ? guide.section : `${guide.section} ${guide.brume}`
   const sansTexte = points.liste.every((point) => !point.texte)
 
   return (
@@ -110,22 +136,11 @@ export default function PageGuide({
           </div>
         </header>
 
-        <section id="comprendre" aria-labelledby="comprendre-titre" className={guide.section}>
-          <div className={`${blog.large} ${guide.pile}`}>
-            <Entete id="comprendre-titre" {...comprendre} />
-            <ul className={guide.blocs} data-nombre={comprendre.blocs.length}>
-              {comprendre.blocs.map((bloc, i) => (
-                <li key={bloc.title} {...apparition(i)}>
-                  <span className={guide.pictogramme} aria-hidden="true"><i className={`fas ${bloc.icon}`} /></span>
-                  <h3>{insecables(bloc.title)}</h3>
-                  <p>{insecables(bloc.text)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {pratique && <Blocs id="pratique" className={guide.section} {...pratique} />}
 
-        <section id="etapes" aria-labelledby="etapes-titre" className={`${guide.section} ${guide.brume}`}>
+        <Blocs id="comprendre" className={impaire} {...comprendre} />
+
+        <section id="etapes" aria-labelledby="etapes-titre" className={paire}>
           <div className={`${blog.large} ${guide.deux}`}>
             <div className={guide.deuxTitre}>
               <p className={styles.surtitre}>{etapes.surtitre}</p>
@@ -146,7 +161,7 @@ export default function PageGuide({
           </div>
         </section>
 
-        <section id="points" aria-labelledby="points-titre" className={guide.section}>
+        <section id="points" aria-labelledby="points-titre" className={impaire}>
           <div className={`${blog.large} ${guide.pile}`}>
             <Entete id="points-titre" {...points} />
             <ul className={sansTexte ? guide.tuiles : guide.points}>
@@ -163,6 +178,8 @@ export default function PageGuide({
             {points.conclusion && <p className={guide.conclusion}>{insecables(points.conclusion)}</p>}
           </div>
         </section>
+
+        {cibles && <Blocs id="cibles" className={guide.section} {...cibles} />}
 
         <section id="ressources" aria-labelledby="ressources-titre" className={`${guide.section} ${guide.brume}`}>
           <div className={`${blog.large} ${guide.pile}`}>

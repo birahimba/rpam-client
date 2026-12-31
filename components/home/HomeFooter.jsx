@@ -17,7 +17,7 @@ const COLONNES = [
     liens: [
       { href: '/reconversion-professionnelle', label: 'Reconversion professionnelle' },
       { href: '/cv-ats', label: 'Optimiser son CV (ATS)' },
-      { href: '/formation-ia', label: 'Se former à l’IA' },
+      { href: '/formation-ia', label: 'Formation IA au travail' },
       { href: '/linkedin-recruteurs', label: 'LinkedIn et recruteurs' },
     ],
   },

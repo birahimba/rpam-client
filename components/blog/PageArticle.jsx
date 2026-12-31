@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import BlogCadre from './BlogCadre'
 import CarteArticle from './CarteArticle'
 import AppelBlog from './AppelBlog'
+import CartesGuides from '../guide/CartesGuides'
 import Couverture from './Couverture'
 import { formatDate, insecables } from './outils'
 import { Anneau, Icone } from '../home/brand'
@@ -240,6 +241,9 @@ export default function PageArticle({
           </div>
         </section>
       )}
+
+      {/* Le guide associé est déjà mis en avant à la fin du texte. */}
+      <CartesGuides titre="Nos guides pour aller plus loin" sauf={pilier?.href} className={blog.blocFin} />
 
       <AppelBlog {...appel} />
     </BlogCadre>

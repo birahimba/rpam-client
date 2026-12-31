@@ -223,7 +223,7 @@ const RESSOURCES = {
       "icone": "fas fa-arrows-rotate",
       "etiquette": "Reconversion & Bilan",
       "titre": "Reconversion professionnelle à 30, 40 ou 50 ans",
-      "texte": "Bilan de compétences, CPF et étapes clés pour clarifier votre projet et réussir votre transition.",
+      "texte": "Bilan de compétences et étapes clés pour clarifier votre projet et réussir votre transition.",
       "action": "Lire l'article"
     },
     {

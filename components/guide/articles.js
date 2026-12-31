@@ -7,7 +7,7 @@ import { choisirSuite } from '../blog/outils'
 const ARTICLE_RECONVERSION = {
   slug: 'reconversion-professionnelle-30-40-50-ans',
   title: 'Reconversion professionnelle à 30, 40 ou 50 ans : par où commencer en 2026 ?',
-  excerpt: 'Bilan de compétences, CPF et étapes clés pour clarifier votre projet et réussir votre transition à tout âge.',
+  excerpt: 'Bilan de compétences et étapes clés pour clarifier votre projet et réussir votre transition à tout âge.',
   coverImage: '/images/blog/reconversion-professionnelle-cover.jpg',
   date: '2025-05-11',
   readTime: 10,

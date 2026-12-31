@@ -74,7 +74,7 @@ export default function Blogs({ articles }) {
   return (
     <BlogCadre>
       <SEOHead
-        title="Blog RPAM – Articles sur l'orientation professionnelle, le coaching et le développement de compétences"
+        title="Blog RPAM : conseils carrière, emploi et compétences"
         description="Découvrez les articles du blog RPAM : conseils en orientation professionnelle, développement de compétences et coaching à la recherche d'emploi. Restez informé et inspiré."
         canonical="https://www.rpam.fr/blogs"
       />

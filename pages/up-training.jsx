@@ -246,9 +246,9 @@ const RESSOURCES = {
     {
       "href": "/blog/reconversion-professionnelle-30-40-50-ans",
       "icone": "fas fa-graduation-cap",
-      "etiquette": "Compétences & CPF",
+      "etiquette": "Compétences & reconversion",
       "titre": "Reconversion professionnelle : formations et stratégies 2026",
-      "texte": "CPF, formations qualifiantes, secteurs porteurs : les ressources pour comprendre les financements possibles et réussir votre montée en compétences.",
+      "texte": "Formations qualifiantes, secteurs porteurs, étapes clés : les ressources pour préparer votre changement de métier.",
       "action": "Lire l'article"
     }
   ],

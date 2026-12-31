@@ -96,7 +96,7 @@ export default function BlogPost({ frontmatter, content, slug, toc, faqs, pillar
   return (
     <>
       <SEOHead
-        title={`${frontmatter.title} | RPAM`}
+        title={`${frontmatter.seoTitle || frontmatter.title} | RPAM`}
         description={frontmatter.excerpt}
         canonical={`https://www.rpam.fr/blog/${slug}`}
         ogImage={frontmatter.coverImage ? urlAbsolue(frontmatter.coverImage) : undefined}

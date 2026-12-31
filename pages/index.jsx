@@ -11,6 +11,7 @@ import { useAncres } from '../components/home/defilement'
 import { Anneau, Ponctuation, Icone, IconeLinkedIn, COULEURS } from '../components/home/brand'
 import styles from '../components/home/home.module.css'
 import { POLICES } from '../components/home/polices'
+import { GUIDES } from '../components/guide/liste'
 import { fetchArticles } from '../lib/blog-api'
 import { CAPTURES_CONNECT } from '../lib/connect-screens'
 import { EQUIPE } from '../lib/equipe'
@@ -437,6 +438,19 @@ function Conseils({ articles }) {
               </Link>
             </article>
           ))}
+        </div>
+        <div className={styles.guides}>
+          <h3>Nos guides pratiques</h3>
+          <ul>
+            {GUIDES.map((guide) => (
+              <li key={guide.href}>
+                <Link href={guide.href}>
+                  <strong>{guide.titre} <Icone nom="fleche" taille={16} epaisseur={2.2} /></strong>
+                  <span>{guide.texte}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

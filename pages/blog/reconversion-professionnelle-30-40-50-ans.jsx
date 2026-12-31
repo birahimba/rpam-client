@@ -225,7 +225,7 @@ export default function ReconversionArticle({ aLire }) {
         </ul>
 
         <h3>Étape 5 — Se former efficacement</h3>
-        <p>Privilégiez les formations courtes et certifiantes. Les bootcamps, les formations en alternance, les diplômes en VAE sont souvent plus adaptés à une reconversion adulte qu&apos;un retour à l&apos;université classique.</p>
+        <p>Privilégiez les formations courtes et certifiantes. Les bootcamps, les formations en alternance, les diplômes en VAE sont souvent plus adaptés à une reconversion adulte qu&apos;un retour à l&apos;université classique. Quel que soit le métier visé, une <Link href="/formation-ia">formation à l&apos;IA au travail</Link> peut aussi compléter votre projet, sans savoir coder.</p>
 
         <h3>Étape 6 — Être accompagné tout au long du processus</h3>
         <p>La reconversion professionnelle est un chemin semé d&apos;incertitudes. Se faire accompagner par un professionnel réduit considérablement le risque d&apos;erreur et accélère le résultat. <Link href="/booking">RPAM propose des consultations personnalisées</Link> pour vous guider à chaque étape.</p>
